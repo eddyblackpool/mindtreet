@@ -1,0 +1,1021 @@
+{
+  "title": "Avora 8",
+  "rootPosition": {
+    "x": 535.3273137697516,
+    "y": 290.3273137697517
+  },
+  "notes": [
+    {
+      "id": "avora-source-brief",
+      "text": "SOURCE: Chris Provenzale — Avora8, 24 Nov 2026. Original core, voice, apps, global billing and mobile requirements. Keep the existing website layout. First fix must be tested in preview.\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nLATEST SCOPE: Chris’s 30 Nov update moves the launch target to February 2027 and agrees A$840/week; Eddy confirms 6h/week on 1 Dec. Home and VPN are future feasibility work.\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\n1 Dec: explore Grok; adoption remains optional.\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
+      "position": {
+        "x": 540,
+        "y": 15
+      }
+    }
+  ],
+  "branches": [
+    {
+      "id": "work",
+      "title": "Work",
+      "color": "#9b68ee",
+      "icon": "laptop",
+      "side": "left",
+      "position": {
+        "x": -36.186390014975075,
+        "y": 8.097318983217008
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "w1",
+          "title": "Finish project",
+          "done": true
+        },
+        {
+          "id": "w2",
+          "title": "Team sync",
+          "done": true
+        },
+        {
+          "id": "w3",
+          "title": "Review PRs",
+          "done": false
+        },
+        {
+          "id": "w4",
+          "title": "Plan next sprint",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Learning",
+      "color": "#58b952",
+      "icon": "book",
+      "side": "left",
+      "position": {
+        "x": -30,
+        "y": 280
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "l1",
+          "title": "Learn React",
+          "done": true
+        },
+        {
+          "id": "l2",
+          "title": "System design",
+          "done": false
+        },
+        {
+          "id": "l3",
+          "title": "Read 1 book",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "color": "#ed76a6",
+      "icon": "heart",
+      "side": "left",
+      "position": {
+        "x": -20,
+        "y": 520
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "h1",
+          "title": "Workout (3×/week)",
+          "done": true
+        },
+        {
+          "id": "h2",
+          "title": "Eat healthy",
+          "done": false
+        },
+        {
+          "id": "h3",
+          "title": "Sleep 7h+",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "title": "Personal",
+      "color": "#f3b525",
+      "icon": "user",
+      "side": "right",
+      "position": {
+        "x": 1160.4007108511378,
+        "y": 78.01471390616335
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "p1",
+          "title": "Plan weekend",
+          "done": true
+        },
+        {
+          "id": "p2",
+          "title": "Clean room",
+          "done": true
+        },
+        {
+          "id": "p3",
+          "title": "Organize files",
+          "done": false
+        },
+        {
+          "id": "p4",
+          "title": "Call family",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Finance",
+      "color": "#5b9ff0",
+      "icon": "database",
+      "side": "right",
+      "position": {
+        "x": 910,
+        "y": 280
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "f1",
+          "title": "Set monthly budget",
+          "done": true
+        },
+        {
+          "id": "f2",
+          "title": "Track expenses",
+          "done": false
+        },
+        {
+          "id": "f3",
+          "title": "Save 20% income",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "color": "#9864ed",
+      "icon": "rocket",
+      "side": "right",
+      "position": {
+        "x": 880,
+        "y": 520
+      },
+      "collapsed": false,
+      "archived": true,
+      "tasks": [
+        {
+          "id": "pr1",
+          "title": "Side project",
+          "done": false,
+          "children": [
+            {
+              "id": "pr11",
+              "title": "Explore the idea",
+              "done": true
+            },
+            {
+              "id": "pr12",
+              "title": "Build a prototype",
+              "done": true
+            },
+            {
+              "id": "pr13",
+              "title": "Share with friends",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "pr2",
+          "title": "Portfolio",
+          "done": true,
+          "children": [
+            {
+              "id": "pr21",
+              "title": "Pick my best work",
+              "done": true
+            },
+            {
+              "id": "pr22",
+              "title": "Write case studies",
+              "done": true
+            },
+            {
+              "id": "pr23",
+              "title": "Publish portfolio",
+              "done": true
+            }
+          ]
+        },
+        {
+          "id": "pr3",
+          "title": "Blog",
+          "done": false,
+          "children": [
+            {
+              "id": "pr31",
+              "title": "Write first post",
+              "done": true
+            },
+            {
+              "id": "pr32",
+              "title": "Publish first post",
+              "done": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "avora-week-one",
+      "title": "Week one",
+      "color": "#9b68ee",
+      "icon": "rocket",
+      "side": "left",
+      "position": {
+        "x": 1.512415349887192,
+        "y": 19.99999999999997
+      },
+      "tasks": [
+        {
+          "id": "avora-agreed",
+          "title": "Scope & agreement",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-agreed-1",
+              "title": "Capture Chris’s November 24 brief and November 30 / December 1 updates",
+              "done": true
+            },
+            {
+              "id": "avora-agreed-2",
+              "title": "Record February 2027 as the latest launch target, replacing January",
+              "done": true
+            },
+            {
+              "id": "avora-agreed-3",
+              "title": "Record agreed A$840/week for 6 development hours; operating costs are separate",
+              "done": true
+            },
+            {
+              "id": "avora-agreed-4",
+              "title": "Confirm launch acceptance criteria and the deliverable scope within the weekly budget",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-audit",
+          "title": "Baseline audit",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-audit-1",
+              "title": "Locate the local Avora repository and inspect web/mobile stack and launch notes",
+              "done": true
+            },
+            {
+              "id": "avora-audit-2",
+              "title": "Run offline suite: 256 passed, 1 failed, 6 skipped on December 3, 2026",
+              "done": true
+            },
+            {
+              "id": "avora-audit-3",
+              "title": "Reproduce launch-readiness failure: explicit search unavailable/not-entitled explanation",
+              "done": false
+            },
+            {
+              "id": "avora-audit-4",
+              "title": "Verify current staging access, OAuth callbacks, hosted AI availability and migrations",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-first-fix",
+          "title": "First preview fix",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-first-fix-1",
+              "title": "Investigate the failing search readiness assertion; distinguish product regression from stale test",
+              "done": false
+            },
+            {
+              "id": "avora-first-fix-2",
+              "title": "Choose the highest-impact reproducible fix from the audit",
+              "done": false
+            },
+            {
+              "id": "avora-first-fix-3",
+              "title": "Implement with a regression check and run the relevant validation",
+              "done": false
+            },
+            {
+              "id": "avora-first-fix-4",
+              "title": "Demonstrate the tested fix in preview before considering a live release",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-weekly",
+          "title": "Weekly delivery",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-weekly-1",
+              "title": "Proposed 6-hour week: audit and prioritisation 2h, first fix and preview 3h, update 1h",
+              "done": false
+            },
+            {
+              "id": "avora-weekly-2",
+              "title": "Prepare a short audit: works, broken, unverified, blocked and prioritised improvements",
+              "done": false
+            },
+            {
+              "id": "avora-weekly-3",
+              "title": "Agree provider usage budgets and expected operating costs before enabling paid services",
+              "done": false
+            },
+            {
+              "id": "avora-weekly-4",
+              "title": "Prepare the weekly update and next priorities for Eddy’s review",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-core",
+      "title": "Core app",
+      "color": "#58b952",
+      "icon": "laptop",
+      "side": "left",
+      "position": {
+        "x": -6.049661399548484,
+        "y": 298.48758465011286
+      },
+      "tasks": [
+        {
+          "id": "avora-auth",
+          "title": "Accounts",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-auth-1",
+              "title": "Test signup, confirmation, email sign-in, password reset and sign-out",
+              "done": false
+            },
+            {
+              "id": "avora-auth-2",
+              "title": "Verify session expiry, recovery and cross-device account access",
+              "done": false
+            },
+            {
+              "id": "avora-auth-3",
+              "title": "Test owner isolation with two real accounts and preserve the current website layout",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-chat",
+          "title": "Chat & files",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-chat-1",
+              "title": "Verify chat quality, speed, Thinking mode and useful context without unrelated memory",
+              "done": false
+            },
+            {
+              "id": "avora-chat-2",
+              "title": "Test uploads, PDFs, saved files and the requested photo editing workflow",
+              "done": false
+            },
+            {
+              "id": "avora-chat-3",
+              "title": "Verify history, interrupted-reply recovery, background completion and conversation reload",
+              "done": false
+            },
+            {
+              "id": "avora-chat-4",
+              "title": "Verify projects, memories, files and health content remain owner-scoped",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-voice",
+          "title": "Two-way voice",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-voice-1",
+              "title": "Reproduce the unreliable Talk button before selecting a fix",
+              "done": false
+            },
+            {
+              "id": "avora-voice-2",
+              "title": "Test microphone permissions, speech input, spoken responses and interruptions",
+              "done": false
+            },
+            {
+              "id": "avora-voice-3",
+              "title": "Verify mobile Safari and Android behavior on real phones",
+              "done": false
+            },
+            {
+              "id": "avora-voice-4",
+              "title": "Verify reconnect/error handling and provider usage limits",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-release",
+          "title": "Release safety",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-release-1",
+              "title": "Check deployment state separately from local implementation claims",
+              "done": false
+            },
+            {
+              "id": "avora-release-2",
+              "title": "Verify outstanding migrations 017 and 018 on the intended staging database",
+              "done": false
+            },
+            {
+              "id": "avora-release-3",
+              "title": "Validate monitoring, backup/restore, rollback and release dependencies",
+              "done": false
+            },
+            {
+              "id": "avora-release-4",
+              "title": "Complete preview acceptance before the first production release",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-intelligence",
+      "title": "AI & search",
+      "color": "#ed76a6",
+      "icon": "book",
+      "side": "left",
+      "position": {
+        "x": 0,
+        "y": 580
+      },
+      "tasks": [
+        {
+          "id": "avora-providers",
+          "title": "AI providers",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-providers-1",
+              "title": "Verify the existing provider architecture before adding new services",
+              "done": false
+            },
+            {
+              "id": "avora-providers-2",
+              "title": "Plan OpenAI, Claude and Gemini support with provider-specific availability and usage costs",
+              "done": false
+            },
+            {
+              "id": "avora-providers-3",
+              "title": "Explore Grok as requested on December 1; treat adoption as a decision, not a committed dependency",
+              "done": false
+            },
+            {
+              "id": "avora-providers-4",
+              "title": "Keep AVORA8’s identity and define how improved answers will be evaluated",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-routing",
+          "title": "Smart routing",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-routing-1",
+              "title": "Define request-to-model routing using capability, quality, latency and cost",
+              "done": false
+            },
+            {
+              "id": "avora-routing-2",
+              "title": "Design graceful fallback when a provider is unavailable or a budget is exhausted",
+              "done": false
+            },
+            {
+              "id": "avora-routing-3",
+              "title": "Explore comparing model responses where it meaningfully improves answers",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-search",
+          "title": "Live search",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-search-1",
+              "title": "Assess live Google search integration against the existing search implementation",
+              "done": false
+            },
+            {
+              "id": "avora-search-2",
+              "title": "Verify fresh information, relevant sources and references in answers",
+              "done": false
+            },
+            {
+              "id": "avora-search-3",
+              "title": "Test missing configuration, plan limits and unavailable-search explanations",
+              "done": false
+            },
+            {
+              "id": "avora-search-4",
+              "title": "Benchmark search accuracy and latency using representative personal and business questions",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-private",
+          "title": "Private mode",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-private-1",
+              "title": "Verify conversations and search activity are not saved in private mode",
+              "done": false
+            },
+            {
+              "id": "avora-private-2",
+              "title": "Test mode changes and isolation from saved account history",
+              "done": false
+            },
+            {
+              "id": "avora-private-3",
+              "title": "Use preferences and previous conversations only when authorised",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-apps",
+      "title": "Apps",
+      "color": "#f3b525",
+      "icon": "database",
+      "side": "right",
+      "position": {
+        "x": 900,
+        "y": 6.879924953095696
+      },
+      "tasks": [
+        {
+          "id": "avora-google",
+          "title": "Google apps",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-google-1",
+              "title": "Resolve documented staging redirect_uri_mismatch for Gmail, Drive and Calendar callbacks",
+              "done": false
+            },
+            {
+              "id": "avora-google-2",
+              "title": "Verify Gmail connect, read/use, token refresh, revoked permissions and disconnect",
+              "done": false
+            },
+            {
+              "id": "avora-google-3",
+              "title": "Verify Drive connect, file discovery/content use, token refresh and disconnect",
+              "done": false
+            },
+            {
+              "id": "avora-google-4",
+              "title": "Verify Google Calendar connect, event access, token refresh and disconnect",
+              "done": false
+            }
+          ],
+          "position": {
+            "x": 259,
+            "y": -67.5
+          }
+        },
+        {
+          "id": "avora-outlook",
+          "title": "Outlook",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-outlook-1",
+              "title": "Audit existing Outlook/Microsoft connector configuration",
+              "done": false
+            },
+            {
+              "id": "avora-outlook-2",
+              "title": "Verify connect, useful email access, expired-token handling and disconnect",
+              "done": false
+            },
+            {
+              "id": "avora-outlook-3",
+              "title": "Confirm required permissions and show truthful connection capability/status",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-actions",
+          "title": "Actions & consent",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-actions-1",
+              "title": "Verify explicit previews and user permission before sending email or creating calendar events",
+              "done": false
+            },
+            {
+              "id": "avora-actions-2",
+              "title": "Verify connector action migration 018 and existing grants in staging",
+              "done": false
+            },
+            {
+              "id": "avora-actions-3",
+              "title": "Handle uncertain provider-write outcomes without duplicate sends or events",
+              "done": false
+            },
+            {
+              "id": "avora-actions-4",
+              "title": "Verify existing GitHub integration and audit all 22 app cards against real capabilities",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-business",
+          "title": "Business workflows",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-business-1",
+              "title": "Validate email, documents, customer communication, research, scheduling and reporting use cases",
+              "done": false
+            },
+            {
+              "id": "avora-business-2",
+              "title": "Recommend useful Instagram, Facebook and LinkedIn workflows and identify platform constraints",
+              "done": false
+            },
+            {
+              "id": "avora-business-3",
+              "title": "Separate proven connected-app actions from future automation claims",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-global",
+      "title": "Global",
+      "color": "#5b9ff0",
+      "icon": "user",
+      "side": "right",
+      "position": {
+        "x": 904.1246750410257,
+        "y": 284.53246859615325
+      },
+      "tasks": [
+        {
+          "id": "avora-localisation",
+          "title": "Language & currency",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-localisation-1",
+              "title": "Suggest language and currency automatically while allowing manual changes",
+              "done": false
+            },
+            {
+              "id": "avora-localisation-2",
+              "title": "Verify settings persist and remain consistent across devices",
+              "done": false
+            },
+            {
+              "id": "avora-localisation-3",
+              "title": "Verify the displayed price and currency exactly match checkout",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-billing",
+          "title": "Billing & trial",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-billing-1",
+              "title": "Test the 30-day trial and daily usage limits with sandbox accounts",
+              "done": false
+            },
+            {
+              "id": "avora-billing-2",
+              "title": "Complete a Stripe test purchase and verify webhook-driven subscription synchronisation",
+              "done": false
+            },
+            {
+              "id": "avora-billing-3",
+              "title": "Verify upgrades, failed-payment recovery, cancellations and access changes",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-costs",
+          "title": "Affordable plans",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-costs-1",
+              "title": "Estimate model, search, hosting, storage, third-party API and app-store costs",
+              "done": false
+            },
+            {
+              "id": "avora-costs-2",
+              "title": "Review cost per active user and fair usage against an affordable single subscription",
+              "done": false
+            },
+            {
+              "id": "avora-costs-3",
+              "title": "Agree budgets and usage caps before committing provider spend",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-launch",
+          "title": "February launch",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-launch-1",
+              "title": "Confirm launch scope and readiness criteria for individuals and businesses globally",
+              "done": false
+            },
+            {
+              "id": "avora-launch-2",
+              "title": "Prioritise reliability ahead of Chris’s planned advertising and media activity",
+              "done": false
+            },
+            {
+              "id": "avora-launch-3",
+              "title": "Complete live account, payment and integration checks; record unverified areas explicitly",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-mobile",
+      "title": "Mobile",
+      "color": "#9864ed",
+      "icon": "laptop",
+      "side": "right",
+      "position": {
+        "x": 900,
+        "y": 580
+      },
+      "tasks": [
+        {
+          "id": "avora-mobile-base",
+          "title": "Existing mobile app",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-mobile-base-1",
+              "title": "Locate the existing Expo mobile foundation and its setup/store documentation",
+              "done": true
+            },
+            {
+              "id": "avora-mobile-base-2",
+              "title": "Audit iOS/Android screens, configuration, supported APIs and shared authentication",
+              "done": false
+            },
+            {
+              "id": "avora-mobile-base-3",
+              "title": "Verify avora8://auth/callback and preserve the existing web callback URLs",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-ios",
+          "title": "iPhone testing",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-ios-1",
+              "title": "Build an iOS preview with the AVORA8 company’s existing app credentials",
+              "done": false
+            },
+            {
+              "id": "avora-ios-2",
+              "title": "Test real-device sign-in, confirmation, reset, chat, voice, uploads and sign-out",
+              "done": false
+            },
+            {
+              "id": "avora-ios-3",
+              "title": "Verify an existing conversation resumes across phone and computer",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-android",
+          "title": "Android testing",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-android-1",
+              "title": "Build an Android preview with the existing project setup",
+              "done": false
+            },
+            {
+              "id": "avora-android-2",
+              "title": "Test real-device sign-in, confirmation, reset, chat, voice, uploads and sign-out",
+              "done": false
+            },
+            {
+              "id": "avora-android-3",
+              "title": "Verify cross-device history, privacy settings and interrupted connections",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-stores",
+          "title": "Store readiness",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-stores-1",
+              "title": "Confirm ownership/access for Apple Developer, Google Play and Expo/EAS accounts",
+              "done": false
+            },
+            {
+              "id": "avora-stores-2",
+              "title": "Prepare privacy disclosures, age ratings, support and account-deletion flows",
+              "done": false
+            },
+            {
+              "id": "avora-stores-3",
+              "title": "Document build signing, store fees, required assets and review dependencies",
+              "done": false
+            },
+            {
+              "id": "avora-stores-4",
+              "title": "Complete device acceptance before submitting either app",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-future",
+      "title": "Future",
+      "color": "#40b5aa",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 900,
+        "y": 850
+      },
+      "tasks": [
+        {
+          "id": "avora-home",
+          "title": "AVORA8 Home",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-home-1",
+              "title": "Explore an AVORA8-branded home assistant and hardware requirements after platform launch",
+              "done": false
+            },
+            {
+              "id": "avora-home-2",
+              "title": "Plan natural conversation, questions, news, weather, reminders and appointments",
+              "done": false
+            },
+            {
+              "id": "avora-home-3",
+              "title": "Explore compatible smart-home controls and connected personal/business tasks",
+              "done": false
+            },
+            {
+              "id": "avora-home-4",
+              "title": "Design continuity across phone, computer and home with authorised memory and permissioned email",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-vpn",
+          "title": "VPN feasibility",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-vpn-1",
+              "title": "Review the technical feasibility of optional VPN/location-changing functionality",
+              "done": false
+            },
+            {
+              "id": "avora-vpn-2",
+              "title": "Assess privacy, infrastructure, provider costs and the separate product scope",
+              "done": false
+            }
+          ]
+        },
+        {
+          "id": "avora-automation",
+          "title": "Automation roadmap",
+          "done": false,
+          "children": [
+            {
+              "id": "avora-automation-1",
+              "title": "Explore useful recurring business workflows after core connected apps are reliable",
+              "done": false
+            },
+            {
+              "id": "avora-automation-2",
+              "title": "Require execution, scheduling, permission and audit-history capabilities before claiming automation",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    }
+  ],
+  "workspaceName": "Avora 8"
+}
