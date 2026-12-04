@@ -22,6 +22,8 @@ import {
   countTasks,
   percent,
   findTask,
+  taskStatus,
+  taskStatuses,
 } from "@/lib/model";
 import "@xyflow/react/dist/style.css";
 type ViewData = LayoutData & {
@@ -67,10 +69,11 @@ function ViewNode({ data, type }: NodeProps<Node<ViewData>>) {
       ) : (
         <>
           <span className={`shared-task-status ${done ? "done" : ""}`}
-            role="img" aria-label={done ? "Completed" : "To do"}>
+            role="img" aria-label={taskStatuses[taskStatus(data.task!)]}>
             {done && <Check size={15} strokeWidth={3} />}
           </span>
           <span className="shared-task-title">{data.task!.title}</span>
+          <span className={`issue-state ${done ? "complete" : ""}`}>{taskStatuses[taskStatus(data.task!)]}</span>
           {!!data.task!.children?.length && (
             <span className={`shared-child-count ${done ? "done" : ""}`}>
               {data.task!.children.length} {data.task!.children.length === 1 ? "child" : "children"}
@@ -108,19 +111,41 @@ export default function SharedProjectView({ project, view = "map" }: { project: 
   >(null);
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/shared-map?project=${encodeURIComponent(project)}`, {
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const data = await response.json();
+    let loading = false;
+    const refresh = async () => {
+      if (loading || controller.signal.aborted) return;
+      loading = true;
+      try {
+        const response = await fetch(`/api/shared-map?project=${encodeURIComponent(project)}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        const data: MindMap & { error?: string } = await response.json();
         if (!response.ok) throw Error(data.error);
-        setMap(data);
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted) setError(error.message);
-      });
-    return () => controller.abort();
+        setMap((current) => {
+          // Keep the viewer's expanded/collapsed branches while refreshing content.
+          for (const branch of data.branches) {
+            branch.collapsed = current?.branches.find((item) => item.id === branch.id)?.collapsed ?? false;
+          }
+          return data;
+        });
+        setError("");
+      } catch (error) {
+        if (!controller.signal.aborted)
+          setError(error instanceof Error ? error.message : "Could not load project.");
+      } finally {
+        loading = false;
+      }
+    };
+    void refresh();
+    const interval = window.setInterval(() => void refresh(), 5000);
+    const onFocus = () => void refresh();
+    window.addEventListener("focus", onFocus);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+      window.removeEventListener("focus", onFocus);
+    };
   }, [project]);
   useEffect(() => {
     if (!selected) return;

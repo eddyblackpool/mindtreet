@@ -4,7 +4,7 @@ import { AddedTime } from "@/components/added-time";
 
 import { useState } from "react";
 import { Check, ChevronRight, List } from "lucide-react";
-import { attachedBranches, countTasks, percent, type MindMap, type NodeContent, type Task } from "@/lib/model";
+import { attachedBranches, countTasks, percent, taskStatus, taskStatuses, type MindMap, type NodeContent, type Task } from "@/lib/model";
 
 type SharedNode = NodeContent & { title: string; children?: Task[] };
 
@@ -31,11 +31,11 @@ export function SharedTaskList({ map, open }: { map: MindMap; open: (node: Share
       return <li key={task.id}>
         <div className={`issue-row ${done ? "issue-done" : ""}`} style={{ paddingLeft: 24 + depth * 24 }}>
           {nested ? expand(key, task.title) : <span className="issue-expand" />}
-          <span className={`issue-status ${done ? "complete" : ""}`} role="img" aria-label={done ? "Completed" : "To do"}>{done && <Check size={11} />}</span>
+          <span className={`issue-status ${done ? "complete" : ""}`} role="img" aria-label={taskStatuses[taskStatus(task)]}>{done && <Check size={11} />}</span>
           <button className="issue-title" onClick={() => open(task)}>{task.title}</button>
           <AddedTime createdAt={task.createdAt} />
           {nested && <span className="issue-count">{progress.done}/{progress.total}</span>}
-          <span className={`issue-state ${done ? "complete" : ""}`}>{done ? "Done" : nested ? "In progress" : "Todo"}</span>
+          <span className={`issue-state ${done ? "complete" : ""}`}>{taskStatuses[taskStatus(task)]}</span>
         </div>
         {nested && !collapsed.has(key) && <ul>{rows(task.children!, branch, depth + 1)}</ul>}
       </li>;

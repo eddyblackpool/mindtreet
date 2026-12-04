@@ -6,6 +6,7 @@ export function sharedMap(map: MindMap): MindMap {
     title: item.title,
     createdAt: item.createdAt,
     done: item.done,
+    status: item.status,
     collapsed: false,
     side: item.side,
     ...(item.position ? { position: item.position } : {}),
