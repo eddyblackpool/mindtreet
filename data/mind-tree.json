@@ -9,67 +9,6 @@
   "notes": [],
   "branches": [
     {
-      "id": "avora-delivery",
-      "title": "Audit, roadmap & delivery",
-      "description": "Delivery requirements and planning constraints, separate from product features.",
-      "color": "#49bda0",
-      "icon": "book",
-      "side": "left",
-      "position": {
-        "x": -620,
-        "y": -1516
-      },
-      "tasks": [
-        {
-          "id": "avora-delivery-preview",
-          "title": "Test the first fix in preview",
-          "done": false,
-          "description": "Demonstrate the first fix in preview before it goes live.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
-          "position": {
-            "x": -280,
-            "y": -25
-          }
-        },
-        {
-          "id": "avora-delivery-roadmap",
-          "title": "Agree a staged roadmap and feasibility",
-          "done": false,
-          "description": "Use February 2027 as Chris’s latest target, replacing January. Prioritise core platform, intelligence, searching, voice, integrations and mobile; assess Home afterwards. Confirm scope against available capacity.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d"
-        },
-        {
-          "id": "avora-delivery-audit",
-          "title": "Audit the existing platform",
-          "done": false,
-          "description": "Record what works, what is broken, and prioritised improvements. Include signup, sign-in, password reset, chat, search, files and history.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
-          "children": [],
-          "collapsed": false
-        },
-        {
-          "id": "avora-delivery-budget",
-          "title": "Plan weekly budget and delivery",
-          "done": false,
-          "description": "Chris agreed to $840 per week. Provide weekly capacity, first-week deliverables and feasibility feedback; separate provider operating costs from development fees.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
-          "position": {
-            "x": -280,
-            "y": 103
-          }
-        },
-        {
-          "id": "avora-delivery-recommendations",
-          "title": "Recommend useful improvements",
-          "done": false,
-          "description": "Chris invites additional ideas. Record recommendations separately from his explicit requirements.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
-          "position": {
-            "x": -280,
-            "y": 167
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
       "id": "avora-core",
       "title": "Core app",
       "description": "Immediate priority: complete and test the existing platform while preserving its layout.",
@@ -82,54 +21,38 @@
       },
       "tasks": [
         {
-          "id": "avora-feature-easy",
-          "title": "ChatGPT-like ease of use",
+          "id": "e5bf9799-c12a-46e6-a9e2-fc43921cc564",
+          "createdAt": "2026-12-04T11:07:51.455Z",
+          "title": "Athorisation",
+          "tags": [],
           "done": false,
-          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
-          "position": {
-            "x": 280,
-            "y": -218
-          }
-        },
-        {
-          "id": "avora-feature-layout",
-          "title": "Keep the current website layout",
-          "done": false,
-          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
-          "position": {
-            "x": 280,
-            "y": -154
-          }
-        },
-        {
-          "id": "avora-feature-signup",
-          "title": "Signup",
-          "done": false,
-          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
-          "position": {
-            "x": 280,
-            "y": -90
-          }
-        },
-        {
-          "id": "avora-feature-signin",
-          "title": "Email sign-in",
-          "done": false,
-          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
-          "position": {
-            "x": 280,
-            "y": -26
-          }
-        },
-        {
-          "id": "avora-feature-password",
-          "title": "Password reset",
-          "done": false,
-          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
-          "position": {
-            "x": 280,
-            "y": 38
-          }
+          "status": "todo",
+          "children": [
+            {
+              "id": "avora-feature-signup",
+              "title": "Signup",
+              "done": false,
+              "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+              "children": [],
+              "collapsed": false,
+              "status": "in-progress"
+            },
+            {
+              "id": "avora-feature-signin",
+              "title": "Email sign-in",
+              "done": false,
+              "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+              "status": "todo"
+            },
+            {
+              "id": "avora-feature-password",
+              "title": "Password reset",
+              "done": false,
+              "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+              "status": "todo"
+            }
+          ],
+          "collapsed": false
         },
         {
           "id": "avora-feature-chat",
@@ -154,12 +77,13 @@
         {
           "id": "avora-feature-history",
           "title": "Saved chat history",
-          "done": false,
+          "done": true,
           "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
             "x": 280,
             "y": 230
-          }
+          },
+          "status": "todo"
         },
         {
           "id": "avora-feature-quality",
@@ -442,12 +366,13 @@
         {
           "id": "avora-feature-gmail",
           "title": "Gmail integration",
-          "done": false,
+          "done": true,
           "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
           "position": {
             "x": 280,
             "y": 17.5
-          }
+          },
+          "status": "todo"
         },
         {
           "id": "avora-feature-outlook",
@@ -462,22 +387,24 @@
         {
           "id": "avora-feature-drive",
           "title": "Google Drive integration",
-          "done": false,
+          "done": true,
           "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
           "position": {
             "x": 280,
             "y": 145.5
-          }
+          },
+          "status": "todo"
         },
         {
           "id": "avora-feature-calendar",
           "title": "Google Calendar integration",
-          "done": false,
+          "done": true,
           "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
           "position": {
             "x": 280,
             "y": 209.5
-          }
+          },
+          "status": "todo"
         }
       ],
       "collapsed": false,
@@ -567,7 +494,7 @@
           }
         }
       ],
-      "collapsed": false,
+      "collapsed": true,
       "archived": false,
       "detached": false
     },
@@ -1082,7 +1009,7 @@
           }
         }
       ],
-      "collapsed": false,
+      "collapsed": true,
       "archived": false,
       "detached": false
     }

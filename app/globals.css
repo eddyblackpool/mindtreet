@@ -3885,6 +3885,7 @@ a {
 /* Keep move controls in one gutter while the task hierarchy indents separately. */
 .editable-task-list {
   --issue-gutter: 12px;
+  --issue-actions-inset: 32px;
   --issue-controls-width: 17px;
   --issue-content-left: calc(var(--issue-gutter) + var(--issue-controls-width) + 12px);
 }
@@ -3899,11 +3900,13 @@ a {
 
 .editable-task-list .issue-row {
   padding-left: calc(var(--issue-content-left) + var(--issue-depth, 0) * 24px);
+  padding-right: var(--issue-actions-inset);
   gap: 12px;
 }
 
 .editable-task-list .issue-group-header {
   padding-left: var(--issue-content-left);
+  padding-right: var(--issue-actions-inset);
   gap: 12px;
 }
 
@@ -3923,6 +3926,7 @@ a {
 @media (max-width: 700px) {
   .editable-task-list {
     --issue-gutter: 8px;
+    --issue-actions-inset: 18px;
   }
 }
 
