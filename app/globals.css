@@ -3019,6 +3019,8 @@ a {
 
 /* Keep move controls in one gutter while the task hierarchy indents separately. */
 .editable-task-list {
+  width: min(100%, 1040px);
+  margin-inline: auto;
   --issue-gutter: 12px;
   --issue-controls-width: 17px;
   --issue-content-left: calc(var(--issue-gutter) + var(--issue-controls-width) + 12px);
