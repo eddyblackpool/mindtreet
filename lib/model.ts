@@ -5,6 +5,7 @@ export type NodeAttachment = {
   size: number;
 };
 export type NodeContent = {
+  createdAt?: string;
   description?: string;
   attachments?: NodeAttachment[];
 };
@@ -40,6 +41,7 @@ export type MindMap = NodeContent & {
   branches: Branch[];
   notes: Note[];
   rootPosition: { x: number; y: number };
+  rootCollapsed?: boolean;
 };
 export function countTasks(tasks: Task[]): { done: number; total: number } {
   return tasks.reduce(
@@ -66,6 +68,7 @@ export function validMap(value: unknown): value is MindMap {
     typeof v.y === "number" &&
     Number.isFinite(v.y);
   const content = (v: Record<string, unknown>) =>
+    (v.createdAt === undefined || (typeof v.createdAt === "string" && Number.isFinite(Date.parse(v.createdAt)))) &&
     (v.description === undefined || (typeof v.description === "string" && v.description.length <= 50_000)) &&
     (v.attachments === undefined || (Array.isArray(v.attachments) && v.attachments.length <= 20 &&
       v.attachments.every((a) => obj(a) && typeof a.id === "string" &&
@@ -92,6 +95,7 @@ export function validMap(value: unknown): value is MindMap {
     str(value.title) &&
     (value.workspaceName === undefined || str(value.workspaceName)) &&
     pos(value.rootPosition) &&
+    (value.rootCollapsed === undefined || typeof value.rootCollapsed === "boolean") &&
     Array.isArray(value.branches) &&
     value.branches.length <= 100 &&
     value.branches.every(
@@ -141,4 +145,9 @@ export function removeTask(tasks: Task[], id: string): Task[] {
     ...task,
     ...(task.children ? { children: removeTask(task.children, id) } : {}),
   }));
+}
+
+export function isTaskComplete(task: Task): boolean {
+  const stats = countTasks([task]);
+  return stats.total > 0 && stats.done === stats.total;
 }

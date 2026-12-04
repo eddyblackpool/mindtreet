@@ -1,324 +1,67 @@
 {
-  "title": "Avora 8",
+  "title": "AVORA8",
+  "workspaceName": "Avora 8",
+  "description": "Rebuilt from Chris Provenzale’s emails of 24 November, 30 November and 1 December 2026. Latest target: February 2027. Weekly development budget: $840. All tasks start pending; no completion claims inferred. Immediate priorities, broader requirements, discovery and later Home scope are distinguished in node descriptions.\n\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
   "rootPosition": {
-    "x": 544,
-    "y": 1368
+    "x": 0,
+    "y": 0
   },
   "notes": [],
   "branches": [
     {
-      "id": "avora-intelligence",
-      "title": "AI models",
-      "color": "#9b68ee",
-      "icon": "leaf",
-      "side": "right",
+      "id": "avora-delivery",
+      "title": "Audit, roadmap & delivery",
+      "description": "Delivery requirements and planning constraints, separate from product features.",
+      "color": "#49bda0",
+      "icon": "book",
+      "side": "left",
       "position": {
-        "x": 888,
-        "y": -2412
+        "x": -620,
+        "y": -1516
       },
       "tasks": [
         {
-          "id": "avora-feature-openai",
-          "title": "OpenAI integration",
+          "id": "avora-delivery-preview",
+          "title": "Test the first fix in preview",
           "done": false,
+          "description": "Demonstrate the first fix in preview before it goes live.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
           "position": {
-            "x": 296,
-            "y": -304
+            "x": -280,
+            "y": -25
           }
         },
         {
-          "id": "avora-feature-claude",
-          "title": "Claude integration",
+          "id": "avora-delivery-roadmap",
+          "title": "Agree a staged roadmap and feasibility",
           "done": false,
+          "description": "Use February 2027 as Chris’s latest target, replacing January. Prioritise core platform, intelligence, searching, voice, integrations and mobile; assess Home afterwards. Confirm scope against available capacity.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d"
+        },
+        {
+          "id": "avora-delivery-audit",
+          "title": "Audit the existing platform",
+          "done": false,
+          "description": "Record what works, what is broken, and prioritised improvements. Include signup, sign-in, password reset, chat, search, files and history.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
+          "children": [],
+          "collapsed": false
+        },
+        {
+          "id": "avora-delivery-budget",
+          "title": "Plan weekly budget and delivery",
+          "done": false,
+          "description": "Chris agreed to $840 per week. Provide weekly capacity, first-week deliverables and feasibility feedback; separate provider operating costs from development fees.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
           "position": {
-            "x": 296,
-            "y": -232
+            "x": -280,
+            "y": 103
           }
         },
         {
-          "id": "avora-feature-gemini",
-          "title": "Google Gemini integration",
+          "id": "avora-delivery-recommendations",
+          "title": "Recommend useful improvements",
           "done": false,
+          "description": "Chris invites additional ideas. Record recommendations separately from his explicit requirements.\n\nSources:\n2026-11-24: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n2026-11-30: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n2026-12-01: https://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d",
           "position": {
-            "x": 296,
-            "y": -160
-          }
-        },
-        {
-          "id": "avora-feature-other-models",
-          "title": "Support other leading models over time",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -88
-          }
-        },
-        {
-          "id": "avora-feature-routing",
-          "title": "Automatically choose the best model",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-routing-step-1",
-              "title": "Choose a suitable model without requiring constant manual selection",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -72
-              }
-            },
-            {
-              "id": "avora-feature-routing-step-2",
-              "title": "Define a capability, quality, latency and cost evaluation",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 0
-              }
-            },
-            {
-              "id": "avora-feature-routing-step-3",
-              "title": "Verify fallback when a provider is unavailable",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 72
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 56
-          }
-        },
-        {
-          "id": "avora-feature-compare",
-          "title": "Compare responses when useful",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-compare-step-1",
-              "title": "Evaluate where comparisons improve the result",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-compare-step-2",
-              "title": "Deliver the best possible answer rather than making the user merge raw outputs",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 232
-          }
-        },
-        {
-          "id": "avora-feature-identity",
-          "title": "AVORA8’s own product identity",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 344
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "avora-voice",
-      "title": "Voice",
-      "color": "#ed76a6",
-      "icon": "heart",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": -1811.5
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-talk",
-          "title": "Working Talk button",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -120
-          }
-        },
-        {
-          "id": "avora-feature-speech-input",
-          "title": "Speak to AVORA8",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -48
-          }
-        },
-        {
-          "id": "avora-feature-speech-output",
-          "title": "Hear spoken responses",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 24
-          },
-          "side": "right"
-        },
-        {
-          "id": "avora-feature-mobile-voice",
-          "title": "Reliable two-way voice on phones",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-mobile-voice-step-1",
-              "title": "Reproduce current Talk failures",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-mobile-voice-step-2",
-              "title": "Verify microphone access, interruption, reconnection and spoken replies",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              },
-              "description": "this is the test \nwe need to build this \n",
-              "attachments": [
-                {
-                  "id": "29436cfa-3436-45ce-9b48-0c68a8353297",
-                  "name": "Mind Tree Goals Dashboard.png",
-                  "type": "image/png",
-                  "size": 1353029
-                }
-              ],
-              "side": "right"
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 128
-          },
-          "side": "right"
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "avora-business",
-      "title": "Business",
-      "color": "#40b5aa",
-      "icon": "user",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": -1372
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-business-email",
-          "title": "Help with business emails",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -264
-          }
-        },
-        {
-          "id": "avora-feature-business-docs",
-          "title": "Help with business documents",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -192
-          }
-        },
-        {
-          "id": "avora-feature-customers",
-          "title": "Customer communication",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -120
-          }
-        },
-        {
-          "id": "avora-feature-research",
-          "title": "Business research",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -48
-          }
-        },
-        {
-          "id": "avora-feature-scheduling",
-          "title": "Business scheduling",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 24
-          }
-        },
-        {
-          "id": "avora-feature-reporting",
-          "title": "Business reporting",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 96
-          }
-        },
-        {
-          "id": "avora-feature-admin",
-          "title": "Everyday administrative automation",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-admin-step-1",
-              "title": "Identify useful connected-app workflows",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -72
-              }
-            },
-            {
-              "id": "avora-feature-admin-step-2",
-              "title": "Separate available actions from future automation",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 0
-              }
-            },
-            {
-              "id": "avora-feature-admin-step-3",
-              "title": "Verify execution and permissions before claiming a task completed",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 72
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 240
+            "x": -280,
+            "y": 167
           }
         }
       ],
@@ -329,1398 +72,123 @@
     {
       "id": "avora-core",
       "title": "Core app",
-      "color": "#58b952",
-      "icon": "laptop",
+      "description": "Immediate priority: complete and test the existing platform while preserving its layout.",
+      "color": "#9b68ee",
+      "icon": "leaf",
       "side": "right",
       "position": {
-        "x": 888,
-        "y": -666
+        "x": 620,
+        "y": -1900
       },
       "tasks": [
         {
           "id": "avora-feature-easy",
           "title": "ChatGPT-like ease of use",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -408
+            "x": 280,
+            "y": -218
           }
         },
         {
           "id": "avora-feature-layout",
           "title": "Keep the current website layout",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-layout-step-1",
-              "title": "Review the existing platform before making changes",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-layout-step-2",
-              "title": "Build on the current foundation and retain the website layout",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              },
-              "children": [
-                {
-                  "id": "528e18b9-703a-4e76-89d4-ca8f83f28534",
-                  "title": "test",
-                  "done": false,
-                  "position": {
-                    "x": 272,
-                    "y": 0
-                  }
-                }
-              ]
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -304
+            "x": 280,
+            "y": -154
           }
         },
         {
           "id": "avora-feature-signup",
           "title": "Signup",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -192
+            "x": 280,
+            "y": -90
           }
         },
         {
           "id": "avora-feature-signin",
           "title": "Email sign-in",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -120
+            "x": 280,
+            "y": -26
           }
         },
         {
           "id": "avora-feature-password",
           "title": "Password reset",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -48
+            "x": 280,
+            "y": 38
           }
         },
         {
           "id": "avora-feature-chat",
           "title": "Ask questions and chat",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 24
+            "x": 280,
+            "y": 102
           }
         },
         {
           "id": "avora-feature-uploads",
           "title": "Upload and work with files",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 96
+            "x": 280,
+            "y": 166
           }
         },
         {
           "id": "avora-feature-history",
           "title": "Saved chat history",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 168
+            "x": 280,
+            "y": 230
           }
         },
         {
           "id": "avora-feature-quality",
           "title": "Improve answer quality",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 240
+            "x": 280,
+            "y": 294
           }
         },
         {
           "id": "avora-feature-speed",
           "title": "Improve answer speed",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 312
+            "x": 280,
+            "y": 358
           }
         },
         {
           "id": "avora-feature-photos",
           "title": "Edit photos",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-photos-step-1",
-              "title": "Audit the current photo editing workflow",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-photos-step-2",
-              "title": "Test the requested editing experience end to end",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 416
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "avora-locale",
-      "title": "International",
-      "color": "#5b9ff0",
-      "icon": "user",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": 111
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-language-suggest",
-          "title": "Automatically suggest a language",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -120
-          }
-        },
-        {
-          "id": "avora-feature-language-change",
-          "title": "Let users change language",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -48
-          }
-        },
-        {
-          "id": "avora-feature-currency-suggest",
-          "title": "Automatically suggest a currency",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 24
-          }
-        },
-        {
-          "id": "avora-feature-currency-change",
-          "title": "Let users change currency",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 96
-          }
-        },
-        {
-          "id": "avora-feature-global-audience",
-          "title": "Support individuals and businesses globally",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": 168
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "avora-week-one",
-      "title": "Week one",
-      "color": "#9b68ee",
-      "icon": "rocket",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": 892.5
-      },
-      "tasks": [
-        {
-          "id": "avora-agreed",
-          "title": "Scope & agreement",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-agreed-1",
-              "title": "Capture Chris’s November 24 brief and November 30 / December 1 updates",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-agreed-2",
-              "title": "Record February 2027 as the latest launch target, replacing January",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-agreed-3",
-              "title": "Record agreed A$840/week for 6 development hours; operating costs are separate",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-agreed-4",
-              "title": "Confirm launch acceptance criteria and the deliverable scope within the weekly budget",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -416
-          }
-        },
-        {
-          "id": "avora-audit",
-          "title": "Baseline audit",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-audit-1",
-              "title": "Locate the local Avora repository and inspect web/mobile stack and launch notes",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-audit-2",
-              "title": "Run offline suite: 256 passed, 1 failed, 6 skipped on December 3, 2026",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-audit-3",
-              "title": "Reproduce launch-readiness failure: explicit search unavailable/not-entitled explanation",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-audit-4",
-              "title": "Verify current staging access, OAuth callbacks, hosted AI availability and migrations",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -128
-          }
-        },
-        {
-          "id": "avora-first-fix",
-          "title": "First preview fix",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-first-fix-1",
-              "title": "Investigate the failing search readiness assertion; distinguish product regression from stale test",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-first-fix-2",
-              "title": "Choose the highest-impact reproducible fix from the audit",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-first-fix-3",
-              "title": "Implement with a regression check and run the relevant validation",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-first-fix-4",
-              "title": "Demonstrate the tested fix in preview before considering a live release",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 160
-          }
-        },
-        {
-          "id": "avora-weekly",
-          "title": "Weekly delivery",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-weekly-1",
-              "title": "Proposed 6-hour week: audit and prioritisation 2h, first fix and preview 3h, update 1h",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-weekly-2",
-              "title": "Prepare a short audit: works, broken, unverified, blocked and prioritised improvements",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-weekly-3",
-              "title": "Agree provider usage budgets and expected operating costs before enabling paid services",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-weekly-4",
-              "title": "Prepare the weekly update and next priorities for Eddy’s review",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 448
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "work",
-      "title": "Work",
-      "color": "#9b68ee",
-      "icon": "laptop",
-      "side": "left",
-      "position": {
-        "x": -36.186390014975075,
-        "y": 8.097318983217008
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "w1",
-          "title": "Finish project",
-          "done": true
-        },
-        {
-          "id": "w2",
-          "title": "Team sync",
-          "done": true
-        },
-        {
-          "id": "w3",
-          "title": "Review PRs",
-          "done": false
-        },
-        {
-          "id": "w4",
-          "title": "Plan next sprint",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "learning",
-      "title": "Learning",
-      "color": "#58b952",
-      "icon": "book",
-      "side": "left",
-      "position": {
-        "x": -30,
-        "y": 280
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "l1",
-          "title": "Learn React",
-          "done": true
-        },
-        {
-          "id": "l2",
-          "title": "System design",
-          "done": false
-        },
-        {
-          "id": "l3",
-          "title": "Read 1 book",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "health",
-      "title": "Health",
-      "color": "#ed76a6",
-      "icon": "heart",
-      "side": "left",
-      "position": {
-        "x": -20,
-        "y": 520
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "h1",
-          "title": "Workout (3×/week)",
-          "done": true
-        },
-        {
-          "id": "h2",
-          "title": "Eat healthy",
-          "done": false
-        },
-        {
-          "id": "h3",
-          "title": "Sleep 7h+",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "personal",
-      "title": "Personal",
-      "color": "#f3b525",
-      "icon": "user",
-      "side": "right",
-      "position": {
-        "x": 1160.4007108511378,
-        "y": 78.01471390616335
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "p1",
-          "title": "Plan weekend",
-          "done": true
-        },
-        {
-          "id": "p2",
-          "title": "Clean room",
-          "done": true
-        },
-        {
-          "id": "p3",
-          "title": "Organize files",
-          "done": false
-        },
-        {
-          "id": "p4",
-          "title": "Call family",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "finance",
-      "title": "Finance",
-      "color": "#5b9ff0",
-      "icon": "database",
-      "side": "right",
-      "position": {
-        "x": 910,
-        "y": 280
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "f1",
-          "title": "Set monthly budget",
-          "done": true
-        },
-        {
-          "id": "f2",
-          "title": "Track expenses",
-          "done": false
-        },
-        {
-          "id": "f3",
-          "title": "Save 20% income",
-          "done": false
-        }
-      ]
-    },
-    {
-      "id": "projects",
-      "title": "Projects",
-      "color": "#9864ed",
-      "icon": "rocket",
-      "side": "right",
-      "position": {
-        "x": 880,
-        "y": 520
-      },
-      "collapsed": false,
-      "archived": true,
-      "tasks": [
-        {
-          "id": "pr1",
-          "title": "Side project",
-          "done": false,
-          "children": [
-            {
-              "id": "pr11",
-              "title": "Explore the idea",
-              "done": true
-            },
-            {
-              "id": "pr12",
-              "title": "Build a prototype",
-              "done": true
-            },
-            {
-              "id": "pr13",
-              "title": "Share with friends",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "pr2",
-          "title": "Portfolio",
-          "done": true,
-          "children": [
-            {
-              "id": "pr21",
-              "title": "Pick my best work",
-              "done": true
-            },
-            {
-              "id": "pr22",
-              "title": "Write case studies",
-              "done": true
-            },
-            {
-              "id": "pr23",
-              "title": "Publish portfolio",
-              "done": true
-            }
-          ]
-        },
-        {
-          "id": "pr3",
-          "title": "Blog",
-          "done": false,
-          "children": [
-            {
-              "id": "pr31",
-              "title": "Write first post",
-              "done": true
-            },
-            {
-              "id": "pr32",
-              "title": "Publish first post",
-              "done": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "avora-explore",
-      "title": "Explore",
-      "color": "#9b68ee",
-      "icon": "book",
-      "side": "right",
-      "position": {
-        "x": 900,
-        "y": 2560
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-grok",
-          "title": "Explore Grok alongside the other models",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-grok-step-1",
-              "title": "Evaluate Grok’s useful capabilities",
-              "done": false
-            },
-            {
-              "id": "avora-feature-grok-step-2",
-              "title": "Compare fit alongside OpenAI, Claude and Gemini",
-              "done": false
-            },
-            {
-              "id": "avora-feature-grok-step-3",
-              "title": "Recommend whether to integrate; no adoption decision recorded",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-instagram",
-          "title": "Evaluate useful Instagram integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-instagram-step-1",
-              "title": "Describe useful user workflows",
-              "done": false
-            },
-            {
-              "id": "avora-feature-instagram-step-2",
-              "title": "Assess API access, permissions, feasibility and cost before commitment",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-facebook",
-          "title": "Evaluate useful Facebook integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-facebook-step-1",
-              "title": "Describe useful user workflows",
-              "done": false
-            },
-            {
-              "id": "avora-feature-facebook-step-2",
-              "title": "Assess API access, permissions, feasibility and cost before commitment",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-linkedin",
-          "title": "Evaluate useful LinkedIn integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-linkedin-step-1",
-              "title": "Describe useful user workflows",
-              "done": false
-            },
-            {
-              "id": "avora-feature-linkedin-step-2",
-              "title": "Assess API access, permissions, feasibility and cost before commitment",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-vpn",
-          "title": "Review built-in VPN feasibility",
-          "done": false
-        },
-        {
-          "id": "avora-feature-vpn-location",
-          "title": "Explore changing browsing location",
-          "done": false
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": true
-    },
-    {
-      "id": "avora-future",
-      "title": "AVORA8 Home",
-      "color": "#40b5aa",
-      "icon": "leaf",
-      "side": "left",
-      "position": {
-        "x": 0,
-        "y": 3200
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-home-assistant",
-          "title": "Develop an AVORA8 home assistant",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-hardware",
-          "title": "AVORA8-branded home device",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-home-hardware-step-1",
-              "title": "Assess hardware requirements after completing the platform",
-              "done": false
-            },
-            {
-              "id": "avora-feature-home-hardware-step-2",
-              "title": "Define the company-branded device experience",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-home-natural",
-          "title": "Advanced natural voice conversation",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-day",
-          "title": "Conversations about the user’s day",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-questions",
-          "title": "General and business questions",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-email",
-          "title": "Write and send emails with permission",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-home-email-step-1",
-              "title": "Compose email from a voice request",
-              "done": false
-            },
-            {
-              "id": "avora-feature-home-email-step-2",
-              "title": "Show or speak a clear preview",
-              "done": false
-            },
-            {
-              "id": "avora-feature-home-email-step-3",
-              "title": "Require user permission before sending",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-home-search",
-          "title": "Search the internet by voice",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-reminders",
-          "title": "Set reminders",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-appointments",
-          "title": "Set appointments",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-news",
-          "title": "Provide news updates",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-weather",
-          "title": "Provide weather updates",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-daily",
-          "title": "Provide daily updates",
-          "done": false
-        },
-        {
-          "id": "avora-feature-smart-home",
-          "title": "Control compatible smart home devices",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-tasks",
-          "title": "Help with everyday personal and business tasks",
-          "done": false
-        },
-        {
-          "id": "avora-feature-home-memory",
-          "title": "Remember preferences when authorised",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-home-memory-step-1",
-              "title": "Remember preferences only with authorisation",
-              "done": false
-            },
-            {
-              "id": "avora-feature-home-memory-step-2",
-              "title": "Support a consistent everyday-assistant experience",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-home-history",
-          "title": "Remember conversations when authorised",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-home-history-step-1",
-              "title": "Use previous conversations only when authorised",
-              "done": false
-            },
-            {
-              "id": "avora-feature-home-history-step-2",
-              "title": "Respect private conversation settings",
-              "done": false
-            }
-          ]
-        },
-        {
-          "id": "avora-feature-home-continuity",
-          "title": "Connected phone, computer and home experience",
-          "done": false
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": true
-    },
-    {
-      "id": "avora-mobile",
-      "title": "Mobile",
-      "color": "#9864ed",
-      "icon": "laptop",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": 1886.5
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-ios",
-          "title": "Build the iPhone app",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -448
-          }
-        },
-        {
-          "id": "avora-feature-android",
-          "title": "Build the Android app",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -376
-          }
-        },
-        {
-          "id": "avora-feature-same-account",
-          "title": "Use the same account across devices",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -304
-          }
-        },
-        {
-          "id": "avora-feature-conversation-sync",
-          "title": "Pick up conversations across devices",
-          "done": false,
-          "position": {
-            "x": 296,
-            "y": -232
-          }
-        },
-        {
-          "id": "avora-feature-real-devices",
-          "title": "Test on real iPhone and Android phones",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-real-devices-step-1",
-              "title": "Test sign-in, recovery, chat, voice and conversation continuity on a real iPhone",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-real-devices-step-2",
-              "title": "Test the same flows on a real Android phone",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -128
-          }
-        },
-        {
-          "id": "avora-feature-apple-store",
-          "title": "Prepare for Apple App Store release",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-apple-store-step-1",
-              "title": "Identify store ownership, credentials, assets and fees",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-apple-store-step-2",
-              "title": "Complete real-device acceptance and submission requirements",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 16
-          }
-        },
-        {
-          "id": "avora-mobile-base",
-          "title": "Existing mobile app",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-mobile-base-2",
-              "title": "Audit iOS/Android screens, configuration, supported APIs and shared authentication",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-mobile-base-3",
-              "title": "Verify avora8://auth/callback and preserve the existing web callback URLs",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-mobile-base-1",
-              "title": "Locate the existing Expo mobile foundation and its setup/store documentation",
-              "done": true,
-              "position": {
-                "x": 272,
-                "y": 40
-              },
-              "children": [
-                {
-                  "id": "889e65fc-07ab-469c-aa62-8615881a5982",
-                  "title": "someting else",
-                  "done": false,
-                  "description": "",
-                  "attachments": [],
-                  "position": {
-                    "x": 272,
-                    "y": 0
-                  }
-                }
-              ],
-              "side": "right"
-            },
-            {
-              "id": "066e2e08-ef8d-420f-ae3f-d2746dd7d734",
-              "title": "test",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              },
-              "side": "right"
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 232
-          },
-          "side": "right"
-        },
-        {
-          "id": "avora-feature-play-store",
-          "title": "Prepare for Google Play release",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-play-store-step-1",
-              "title": "Identify store ownership, signing, assets and fees",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-play-store-step-2",
-              "title": "Complete real-device acceptance and submission requirements",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 448
-          }
-        }
-      ],
-      "collapsed": false,
-      "archived": false,
-      "detached": false
-    },
-    {
-      "id": "avora-apps",
-      "title": "Apps",
-      "color": "#f3b525",
-      "icon": "database",
-      "side": "right",
-      "position": {
-        "x": 888,
-        "y": 3225.5
-      },
-      "tasks": [
-        {
-          "id": "avora-feature-directory",
-          "title": "Finish all 22 app cards honestly",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-directory-step-1",
-              "title": "Audit each of the existing 22 cards",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -72
-              }
-            },
-            {
-              "id": "avora-feature-directory-step-2",
-              "title": "Distinguish configured, usable, disconnected and not-yet-supported apps",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 0
-              }
-            },
-            {
-              "id": "avora-feature-directory-step-3",
-              "title": "Do not claim all 22 integrations are complete",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 72
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -664
-          }
-        },
-        {
-          "id": "avora-feature-github",
-          "title": "Verify the existing GitHub integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-github-step-1",
-              "title": "Review existing configured GitHub behavior",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-github-step-2",
-              "title": "Test connect, useful access and disconnect",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -488
-          }
-        },
-        {
-          "id": "avora-feature-gmail",
-          "title": "Gmail integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-gmail-step-1",
-              "title": "Connect Gmail",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -144
-              }
-            },
-            {
-              "id": "avora-feature-gmail-step-2",
-              "title": "Use Gmail through AVORA8",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -72
-              }
-            },
-            {
-              "id": "avora-feature-gmail-step-3",
-              "title": "Disconnect Gmail",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 0
-              }
-            },
-            {
-              "id": "avora-feature-gmail-step-4",
-              "title": "Verify token refresh and revoked permissions",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 72
-              }
-            },
-            {
-              "id": "avora-feature-gmail-step-5",
-              "title": "Verify preview and permission before sending email",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 144
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": -232
-          }
-        },
-        {
-          "id": "avora-feature-outlook",
-          "title": "Outlook integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-outlook-step-1",
-              "title": "Connect Outlook",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-feature-outlook-step-2",
-              "title": "Use Outlook through AVORA8",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-outlook-step-3",
-              "title": "Disconnect Outlook",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-feature-outlook-step-4",
-              "title": "Verify expired and revoked credentials",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 88
-          }
-        },
-        {
-          "id": "avora-feature-drive",
-          "title": "Google Drive integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-drive-step-1",
-              "title": "Connect Google Drive",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-feature-drive-step-2",
-              "title": "Use files through AVORA8",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-drive-step-3",
-              "title": "Disconnect Google Drive",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-feature-drive-step-4",
-              "title": "Verify refresh and the documented staging callback blocker",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 376
-          }
-        },
-        {
-          "id": "avora-feature-calendar",
-          "title": "Google Calendar integration",
-          "done": false,
-          "children": [
-            {
-              "id": "avora-feature-calendar-step-1",
-              "title": "Connect Google Calendar",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -104
-              }
-            },
-            {
-              "id": "avora-feature-calendar-step-2",
-              "title": "Use calendars through AVORA8",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-calendar-step-3",
-              "title": "Disconnect Google Calendar",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            },
-            {
-              "id": "avora-feature-calendar-step-4",
-              "title": "Verify permission before creating an appointment",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 112
-              }
-            }
-          ],
-          "position": {
-            "x": 296,
-            "y": 664
+            "x": 280,
+            "y": 422
           }
         }
       ],
@@ -1730,118 +198,439 @@
     },
     {
       "id": "avora-search",
-      "title": "Live search",
+      "title": "Live search & privacy",
+      "description": "Immediate priority: improve live searching. Google integration is requested for exploration; provider choice and privacy behavior require validation.",
       "color": "#5b9ff0",
-      "icon": "book",
-      "side": "right",
+      "icon": "leaf",
+      "side": "left",
       "position": {
-        "x": 888,
-        "y": 4327
+        "x": -620,
+        "y": -1096
       },
       "tasks": [
         {
           "id": "avora-feature-google-search",
           "title": "Live Google search integration",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -232
+            "x": -280,
+            "y": -89
           }
         },
         {
           "id": "avora-feature-fresh-search",
           "title": "Real-time, up-to-date answers",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-fresh-search-step-1",
-              "title": "Verify freshness and accuracy with time-sensitive questions",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-fresh-search-step-2",
-              "title": "Prioritise the existing failing search-readiness check before claiming launch readiness",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -128
+            "x": -280,
+            "y": -25
           }
         },
         {
           "id": "avora-feature-citations",
           "title": "Sources and references in answers",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -16
+            "x": -280,
+            "y": 39
           }
         },
         {
           "id": "avora-feature-private-search",
           "title": "Private searches that are not saved",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-private-search-step-1",
-              "title": "Verify searches are not retained in private mode",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-private-search-step-2",
-              "title": "Test mode changes and user-visible behavior",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 88
+            "x": -280,
+            "y": 103
           }
         },
         {
           "id": "avora-feature-private-chat",
           "title": "Conversations that are not saved",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-private-chat-step-1",
-              "title": "Verify private conversations are not saved",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -32
-              }
-            },
-            {
-              "id": "avora-feature-private-chat-step-2",
-              "title": "Verify authorised memory does not bypass private-mode behavior",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 40
-              }
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 232
+            "x": -280,
+            "y": 167
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-voice",
+      "title": "Two-way voice",
+      "description": "Immediate priority: reliable spoken input and responses, especially on phones.",
+      "color": "#ee88aa",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 620,
+        "y": -1096
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-talk",
+          "title": "Working Talk button",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -67.5
+          }
+        },
+        {
+          "id": "avora-feature-speech-input",
+          "title": "Speak to AVORA8",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -3.5
+          }
+        },
+        {
+          "id": "avora-feature-speech-output",
+          "title": "Hear spoken responses",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 60.5
+          }
+        },
+        {
+          "id": "avora-feature-mobile-voice",
+          "title": "Reliable two-way voice on phones",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 124.5
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-intelligence",
+      "title": "AI intelligence & models",
+      "description": "Improve intelligence first. Multi-provider routing and comparison are requested capabilities; delivery stages must be agreed.",
+      "color": "#49bda0",
+      "icon": "leaf",
+      "side": "left",
+      "position": {
+        "x": -620,
+        "y": -676
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-openai",
+          "title": "OpenAI integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -132
+          }
+        },
+        {
+          "id": "avora-feature-claude",
+          "title": "Claude integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -68
+          }
+        },
+        {
+          "id": "avora-feature-gemini",
+          "title": "Google Gemini integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -4
+          }
+        },
+        {
+          "id": "avora-feature-other-models",
+          "title": "Support other leading models over time",
+          "done": false,
+          "description": "Ongoing extensibility as new leading models become available.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 60
+          }
+        },
+        {
+          "id": "avora-feature-routing",
+          "title": "Automatically choose the best model",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 124
+          }
+        },
+        {
+          "id": "avora-feature-compare",
+          "title": "Compare responses when useful",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 188
+          }
+        },
+        {
+          "id": "avora-feature-identity",
+          "title": "AVORA8’s own product identity",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-12-01\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 252
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-apps",
+      "title": "Connected apps",
+      "description": "Immediate priority: Gmail, Outlook, Drive and Calendar. Each integration must support connect, useful actions and disconnect. The 22 cards do not imply 22 named launch integrations.",
+      "color": "#f3b525",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 620,
+        "y": -740
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-directory",
+          "title": "Complete the Apps section and its 22 cards",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": -110.5
+          }
+        },
+        {
+          "id": "avora-feature-github",
+          "title": "Verify the existing GitHub integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": -46.5
+          }
+        },
+        {
+          "id": "avora-feature-gmail",
+          "title": "Gmail integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": 17.5
+          }
+        },
+        {
+          "id": "avora-feature-outlook",
+          "title": "Outlook integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": 81.5
+          }
+        },
+        {
+          "id": "avora-feature-drive",
+          "title": "Google Drive integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": 145.5
+          }
+        },
+        {
+          "id": "avora-feature-calendar",
+          "title": "Google Calendar integration",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.\n\nAcceptance: connect the account, perform supported useful actions, disconnect, and verify access is revoked.",
+          "position": {
+            "x": 280,
+            "y": 209.5
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-mobile",
+      "title": "iPhone & Android",
+      "description": "Immediate priority: native mobile delivery, shared account and conversation continuity, real-device testing and store preparation.",
+      "color": "#68a3ee",
+      "icon": "leaf",
+      "side": "left",
+      "position": {
+        "x": -620,
+        "y": -128
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-ios",
+          "title": "Build the iPhone app",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -132
+          }
+        },
+        {
+          "id": "avora-feature-android",
+          "title": "Build the Android app",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -68
+          }
+        },
+        {
+          "id": "avora-feature-same-account",
+          "title": "Use the same account across devices",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -4
+          }
+        },
+        {
+          "id": "avora-feature-conversation-sync",
+          "title": "Pick up conversations across devices",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 60
+          }
+        },
+        {
+          "id": "avora-feature-real-devices",
+          "title": "Test on real iPhone and Android phones",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 124
+          }
+        },
+        {
+          "id": "avora-feature-apple-store",
+          "title": "Prepare for Apple App Store release",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 188
+          }
+        },
+        {
+          "id": "avora-feature-play-store",
+          "title": "Prepare for Google Play release",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 252
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-locale",
+      "title": "International experience",
+      "description": "Global individuals and businesses; language and currency suggestions must remain editable.",
+      "color": "#9b68ee",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 620,
+        "y": -256
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-language-suggest",
+          "title": "Automatically suggest a language",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -89
+          }
+        },
+        {
+          "id": "avora-feature-language-change",
+          "title": "Let users change language",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -25
+          }
+        },
+        {
+          "id": "avora-feature-currency-suggest",
+          "title": "Automatically suggest a currency",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 39
+          }
+        },
+        {
+          "id": "avora-feature-currency-change",
+          "title": "Let users change currency",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 103
+          }
+        },
+        {
+          "id": "avora-feature-global-audience",
+          "title": "Support individuals and businesses globally",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 167
           }
         }
       ],
@@ -1851,114 +640,445 @@
     },
     {
       "id": "avora-global",
-      "title": "Billing",
-      "color": "#f3b525",
-      "icon": "database",
-      "side": "right",
+      "title": "Subscriptions & affordability",
+      "description": "Validate trial, limits and the complete subscription lifecycle; displayed and charged price/currency must match.",
+      "color": "#5b9ff0",
+      "icon": "leaf",
+      "side": "left",
       "position": {
-        "x": 888,
-        "y": 4910.5
+        "x": -620,
+        "y": 420
       },
       "tasks": [
         {
           "id": "avora-feature-checkout-price",
           "title": "Checkout matches the displayed price",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -304
+            "x": -280,
+            "y": -153.5
           }
         },
         {
           "id": "avora-feature-checkout-currency",
           "title": "Checkout matches displayed currency",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -232
+            "x": -280,
+            "y": -89.5
           }
         },
         {
           "id": "avora-feature-trial",
           "title": "30-day trial",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -160
+            "x": -280,
+            "y": -25.5
           }
         },
         {
           "id": "avora-feature-daily-limits",
           "title": "Daily usage limits",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -88
+            "x": -280,
+            "y": 38.5
           }
         },
         {
           "id": "avora-feature-upgrades",
           "title": "Subscription upgrades",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": -16
+            "x": -280,
+            "y": 102.5
           }
         },
         {
           "id": "avora-feature-failed-payments",
           "title": "Failed-payment handling",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 56
+            "x": -280,
+            "y": 166.5
           }
         },
         {
           "id": "avora-feature-cancellations",
           "title": "Subscription cancellation",
           "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 128
+            "x": -280,
+            "y": 230.5
           }
         },
         {
           "id": "avora-feature-single-plan",
           "title": "One affordable global subscription",
           "done": false,
-          "children": [
-            {
-              "id": "avora-feature-single-plan-step-1",
-              "title": "Keep the subscription affordable and accessible globally",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": -72
-              }
-            },
-            {
-              "id": "avora-feature-single-plan-step-2",
-              "title": "Estimate provider and infrastructure costs against planned pricing",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 0
-              }
-            },
-            {
-              "id": "avora-feature-single-plan-step-3",
-              "title": "Provide useful capabilities in one subscription",
-              "done": false,
-              "position": {
-                "x": 272,
-                "y": 72
-              }
-            }
-          ],
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
           "position": {
-            "x": 296,
-            "y": 272
+            "x": -280,
+            "y": 294.5
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-business",
+      "title": "Business assistance",
+      "description": "Requested business use cases through connected applications and automation; agree specific workflows before implementation.",
+      "color": "#ee88aa",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 620,
+        "y": 164
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-business-email",
+          "title": "Help with business emails",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -132
+          }
+        },
+        {
+          "id": "avora-feature-business-docs",
+          "title": "Help with business documents",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -68
+          }
+        },
+        {
+          "id": "avora-feature-customers",
+          "title": "Customer communication",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -4
+          }
+        },
+        {
+          "id": "avora-feature-research",
+          "title": "Business research",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 60
+          }
+        },
+        {
+          "id": "avora-feature-scheduling",
+          "title": "Business scheduling",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 124
+          }
+        },
+        {
+          "id": "avora-feature-reporting",
+          "title": "Business reporting",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 188
+          }
+        },
+        {
+          "id": "avora-feature-admin",
+          "title": "Everyday administrative automation",
+          "done": false,
+          "description": "Requested platform capability; sequence in the agreed roadmap, not a confirmed February commitment.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 252
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-explore",
+      "title": "Explore & assess feasibility",
+      "description": "Discovery only: Grok, social integrations and VPN are tentative or subject to feasibility. Do not treat as committed launch delivery.",
+      "color": "#49bda0",
+      "icon": "leaf",
+      "side": "left",
+      "position": {
+        "x": -620,
+        "y": 1032
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-grok",
+          "title": "Explore Grok alongside the other models",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-12-01\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a230fe765ae4c5d\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -110.5
+          }
+        },
+        {
+          "id": "avora-feature-instagram",
+          "title": "Evaluate useful Instagram integration",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": -46.5
+          }
+        },
+        {
+          "id": "avora-feature-facebook",
+          "title": "Evaluate useful Facebook integration",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 17.5
+          }
+        },
+        {
+          "id": "avora-feature-linkedin",
+          "title": "Evaluate useful LinkedIn integration",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-11-24\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a20b7307191cb54\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 81.5
+          }
+        },
+        {
+          "id": "avora-feature-vpn",
+          "title": "Review built-in VPN feasibility",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 145.5
+          }
+        },
+        {
+          "id": "avora-feature-vpn-location",
+          "title": "Explore changing browsing location",
+          "done": false,
+          "description": "Explore feasibility and usefulness before committing to implementation.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": -280,
+            "y": 209.5
+          }
+        }
+      ],
+      "collapsed": false,
+      "archived": false,
+      "detached": false
+    },
+    {
+      "id": "avora-future",
+      "title": "Later: AVORA8 Home",
+      "description": "Explicitly follows the existing platform and mobile launch. Explore hardware requirements before committing to a device.",
+      "color": "#f3b525",
+      "icon": "leaf",
+      "side": "right",
+      "position": {
+        "x": 620,
+        "y": 712
+      },
+      "tasks": [
+        {
+          "id": "avora-feature-home-assistant",
+          "title": "Develop an AVORA8 home assistant",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -347
+          }
+        },
+        {
+          "id": "avora-feature-home-hardware",
+          "title": "AVORA8-branded home device",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -283
+          }
+        },
+        {
+          "id": "avora-feature-home-natural",
+          "title": "Advanced natural voice conversation",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -219
+          }
+        },
+        {
+          "id": "avora-feature-home-day",
+          "title": "Conversations about the user’s day",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -155
+          }
+        },
+        {
+          "id": "avora-feature-home-questions",
+          "title": "General and business questions",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -91
+          }
+        },
+        {
+          "id": "avora-feature-home-email",
+          "title": "Write and send emails with permission",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": -27
+          }
+        },
+        {
+          "id": "avora-feature-home-search",
+          "title": "Search the internet by voice",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 37
+          }
+        },
+        {
+          "id": "avora-feature-home-reminders",
+          "title": "Set reminders",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 101
+          }
+        },
+        {
+          "id": "avora-feature-home-appointments",
+          "title": "Set appointments",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 165
+          }
+        },
+        {
+          "id": "avora-feature-home-news",
+          "title": "Provide news updates",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 229
+          }
+        },
+        {
+          "id": "avora-feature-home-weather",
+          "title": "Provide weather updates",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 293
+          }
+        },
+        {
+          "id": "avora-feature-home-daily",
+          "title": "Provide daily updates",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 357
+          }
+        },
+        {
+          "id": "avora-feature-smart-home",
+          "title": "Control compatible smart home devices",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 421
+          }
+        },
+        {
+          "id": "avora-feature-home-tasks",
+          "title": "Help with everyday personal and business tasks",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 485
+          }
+        },
+        {
+          "id": "avora-feature-home-memory",
+          "title": "Remember preferences when authorised",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 549
+          }
+        },
+        {
+          "id": "avora-feature-home-history",
+          "title": "Remember conversations when authorised",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 613
+          }
+        },
+        {
+          "id": "avora-feature-home-continuity",
+          "title": "Connected phone, computer and home experience",
+          "done": false,
+          "description": "Later phase, after platform and mobile delivery.\n\nSource: Chris Provenzale, 2026-11-30\nhttps://mail.google.com/mail/u/?authuser=dev.sinux%40gmail.com#all/1a22c365f92aba7e\n\nStatus: pending verification; email requirements are not evidence of implementation.",
+          "position": {
+            "x": 280,
+            "y": 677
           }
         }
       ],
@@ -1967,5 +1087,5 @@
       "detached": false
     }
   ],
-  "workspaceName": "Avora 8"
+  "rootCollapsed": false
 }

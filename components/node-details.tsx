@@ -1,12 +1,15 @@
 "use client";
 
+import { AddedTime } from "@/components/added-time";
+
 import { useEffect, useRef, useState } from "react";
 import { Check, Download, Paperclip, Pencil, Trash2, X } from "lucide-react";
-import type { NodeAttachment, NodeContent } from "@/lib/model";
+import { CompletedChildren } from "@/components/completed-children";
+import type { Task, NodeAttachment, NodeContent } from "@/lib/model";
 
 const previewTypes = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"]);
 export function NodeDetails({ node, close, save }: {
-  node: NodeContent & { title: string };
+  node: NodeContent & { title: string; children?: Task[] };
   close: () => void;
   save: (content: NodeContent & { title: string }) => void;
 }) {
@@ -76,6 +79,7 @@ export function NodeDetails({ node, close, save }: {
     }}>
       <section ref={modal} className="modal node-details-modal" role="dialog" aria-modal="true" aria-labelledby="node-details-title">
         <button type="button" className="modal-close icon-button" title="Close" onClick={close} disabled={uploading}><X size={20} /></button>
+        <CompletedChildren children={node.children} />
         <h2 id="node-details-title">
           {editingTitle ? <input
             className="node-title-input"
@@ -105,6 +109,7 @@ export function NodeDetails({ node, close, save }: {
             <span>{title}</span><Pencil size={17} aria-hidden="true" />
           </button>}
         </h2>
+        <AddedTime createdAt={node.createdAt} />
         <form onSubmit={(event) => {
           event.preventDefault();
           if (busy.current) return;

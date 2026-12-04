@@ -37,7 +37,7 @@ Export and import JSON backups using the bottom toolbar’s **More** menu. Impor
 - Use a branch’s **+** button or the toolbar’s **+** button to add a task.
 - Use the toolbar’s branch icon to add a branch; double-click a category to rename, recolor, change its icon, or archive it.
 - Drag individual task cards to arrange them independently. Drag a category to move it together with its children, or drag the center node to move the attached tree. Gaps between cards pan the canvas. Collapse branches with the chevron. Task positions save to JSON and support undo/redo.
-- Click and drag empty canvas to pan. Hold Space and drag to pan over nodes, or select the hand tool. Hold Shift and drag for box selection. Scroll to zoom, or fit the map with the upper-right control.
+- Click and drag empty canvas to pan. Hold Space and drag to pan over nodes, or select the hand tool. Hold Shift and drag for box selection. Two-finger trackpad scroll pans in any direction; pinch to zoom, or fit the map with the upper-right control.
 - Add editable sticky notes with the note tool.
 - Explore incomplete tasks in Inbox; restore archived branches in Archive.
 - Change the map title in Settings.

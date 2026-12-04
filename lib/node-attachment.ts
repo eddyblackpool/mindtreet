@@ -15,7 +15,7 @@ function apply(map: MindMap, source: TreeNodeRef, target: TreeNodeRef): boolean 
   if (source.kind === "branch" && (target.kind === "root" || targetBranch === sourceBranch)) return false;
   if (task && parent && findTask([task], parent.id)) return false;
   const incoming: Task = task ?? {
-    id: sourceBranch.id, title: sourceBranch.title, done: false, children: sourceBranch.tasks,
+    createdAt: sourceBranch.createdAt, id: sourceBranch.id, title: sourceBranch.title, done: false, children: sourceBranch.tasks,
     description: sourceBranch.description, attachments: sourceBranch.attachments,
   };
   // A branch uses task IDs in its node keys. Reject collisions before moving anything.

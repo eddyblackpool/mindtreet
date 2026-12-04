@@ -10,10 +10,9 @@ import {
 import {
   ReactFlow,
   ReactFlowProvider,
+  PanOnScrollMode,
   Background,
   BackgroundVariant,
-  Handle,
-  Position,
   useReactFlow,
   useKeyPress,
   type NodeProps,
@@ -25,6 +24,7 @@ import {
 import {
   Sprout,
   Network,
+  List,
   Box,
   Inbox,
   Tag,
@@ -68,10 +68,16 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useMap } from "@/lib/store";
-import { attachNode, findAttachTarget, treeNodeRef } from "@/lib/node-attachment";
+import {
+  attachNode,
+  findAttachTarget,
+  treeNodeRef,
+} from "@/lib/node-attachment";
 import { TreeHandles } from "@/components/tree-handles";
 import { ShareProject } from "@/components/share-project";
+import { TaskList } from "@/components/task-list";
 import { Projects } from "@/components/projects";
+import { HeaderMenu } from "@/components/header-menu";
 import { NodeDetails } from "@/components/node-details";
 import {
   type Branch,
@@ -86,7 +92,13 @@ import {
   attachedBranches,
   setBranchDetached,
 } from "@/lib/model";
-import { alignMapNodes, categoryOffset, createAlignedMapLayout, routeMapEdges, settleNodeDrop } from "@/lib/map-layout";
+import {
+  alignMapNodes,
+  categoryOffset,
+  createAlignedMapLayout,
+  routeMapEdges,
+  settleNodeDrop,
+} from "@/lib/map-layout";
 import { loadMap, saveMap, type StorageMode } from "@/lib/map-persistence";
 import "@xyflow/react/dist/style.css";
 const icons: Record<string, LucideIcon> = {
@@ -134,7 +146,15 @@ function Progress({ done, total }: { done: number; total: number }) {
     </div>
   );
 }
-function InlineTitle({ data, title, task }: { data: UIData; title: string; task?: string }) {
+function InlineTitle({
+  data,
+  title,
+  task,
+}: {
+  data: UIData;
+  title: string;
+  task?: string;
+}) {
   const [value, setValue] = useState(title);
   const input = useRef<HTMLInputElement>(null);
   const finished = useRef(false);
@@ -187,12 +207,19 @@ function BranchNode({ data, selected }: NodeProps<MapNode>) {
       <TreeHandles color={b.color} />
       <button
         className={`node-plus nodrag nopan ${data.direction ?? b.side}`}
-        title="Add task" aria-label={`Add task to ${b.title}`}
+        title="Add task"
+        aria-label={`Add task to ${b.title}`}
         onClick={() => data.add(b.id)}
-      ><Plus size={16} /></button>
+      >
+        <Plus size={16} />
+      </button>
       <Icon className="category-icon" size={29} strokeWidth={1.8} />
       <div className="category-info">
-        {data.editing === b.id ? <InlineTitle data={data} title={b.title} /> : <strong title={b.title}>{b.title}</strong>}
+        {data.editing === b.id ? (
+          <InlineTitle data={data} title={b.title} />
+        ) : (
+          <strong title={b.title}>{b.title}</strong>
+        )}
         <span>
           {percent(stats.done, stats.total)}% <i>·</i> {stats.done}/
           {stats.total}
@@ -202,6 +229,8 @@ function BranchNode({ data, selected }: NodeProps<MapNode>) {
       <button
         className="icon-button collapse nodrag"
         title={b.collapsed ? "Expand branch" : "Collapse branch"}
+        aria-label={`${b.collapsed ? "Expand" : "Collapse"} ${b.title}`}
+        aria-expanded={!b.collapsed}
         onClick={() =>
           change((m) => {
             const branch = m.branches.find((v) => v.id === b.id)!;
@@ -214,7 +243,6 @@ function BranchNode({ data, selected }: NodeProps<MapNode>) {
           style={{ transform: b.collapsed ? "rotate(-90deg)" : undefined }}
         />
       </button>
-
     </div>
   );
 }
@@ -233,40 +261,43 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
     >
       <TreeHandles color={b.color} />
       <button
-        className={`nodrag ${nested ? "project-toggle" : `task-check ${done ? "checked" : ""}`}`}
-        aria-label={
-          nested
-            ? `${task.collapsed ? "Expand" : "Collapse"} children of ${task.title}`
-            : `${done ? "Uncheck" : "Complete"} ${task.title}`
-        }
-        title={nested ? `${task.collapsed ? "Expand" : "Collapse"} children` : undefined}
-        aria-expanded={nested ? !task.collapsed : undefined}
+        className={`nodrag task-check ${done ? "checked" : ""}`}
+        aria-label={`${done ? "Uncheck" : "Complete"} ${task.title}${nested ? " and its subtasks" : ""}`}
         onClick={(event) => {
           event.stopPropagation();
           change((m) => {
             const t = findTask(m.branches.find((v) => v.id === b.id)!.tasks, task.id)!;
-            if (nested) t.collapsed = !t.collapsed;
-            else t.done = !t.done;
+            const complete = (item: Task) => {
+              item.done = !done;
+              item.children?.forEach(complete);
+            };
+            complete(t);
           });
         }}
       >
-        {nested ? (
-          <ChevronRight size={17} style={{ transform: task.collapsed ? "rotate(0deg)" : "rotate(90deg)" }} />
-        ) : (
-          done && <Check size={13} strokeWidth={3} />
-        )}
+        {done && <Check size={13} strokeWidth={3} />}
       </button>
-      {data.editing === task.id ? <InlineTitle data={data} title={task.title} task={task.id} /> : <button
-        className="task-title"
-        title={task.title}
-        onClick={() => data.open({ type: "details", branch: b.id, task: task.id })}
-      >
-        {task.title}
-      </button>}
-      <button className={`node-plus nodrag nopan ${data.direction ?? b.side}`}
-        title="Add step" aria-label={`Add step to ${task.title}`}
+      {data.editing === task.id ? (
+        <InlineTitle data={data} title={task.title} task={task.id} />
+      ) : (
+        <button
+          className="task-title"
+          title={task.title}
+          onClick={() =>
+            data.open({ type: "details", branch: b.id, task: task.id })
+          }
+        >
+          {task.title}
+        </button>
+      )}
+      <button
+        className={`node-plus nodrag nopan ${data.direction ?? b.side}`}
+        title="Add step"
+        aria-label={`Add step to ${task.title}`}
         onClick={() => data.add(b.id, task.id)}
-      ><Plus size={16} /></button>
+      >
+        <Plus size={16} />
+      </button>
       {nested && (
         <span className={done ? "count-done" : "task-count"}>
           {stats.done}/{stats.total}
@@ -287,21 +318,24 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
       >
         <Trash2 size={14} />
       </button>
-
     </div>
   );
 }
 function RootNode({ data }: NodeProps<MapNode>) {
   const m = data.map!;
+  const change = useMap((s) => s.change);
   const stats = countTasks(attachedBranches(m).flatMap((b) => b.tasks));
   return (
-    <div
-      className="root-node"
-    >
-      <Handle id="left" type="source" position={Position.Left} />
-      <button className="node-plus nodrag nopan right" title="Add branch"
-        aria-label="Add branch" onClick={() => data.add()}
-      ><Plus size={16} /></button>
+    <div className="root-node">
+      <TreeHandles color="#a480e9" />
+      <button
+        className="node-plus nodrag nopan right"
+        title="Add branch"
+        aria-label="Add branch"
+        onClick={() => data.add()}
+      >
+        <Plus size={16} />
+      </button>
       <Leaf size={42} className="root-leaf" strokeWidth={1.6} />
       <div>
         <h1>{m.title}</h1>
@@ -311,7 +345,23 @@ function RootNode({ data }: NodeProps<MapNode>) {
         </p>
         <Progress {...stats} />
       </div>
-      <Handle id="right" type="source" position={Position.Right} />
+      <button
+        className="icon-button root-collapse nodrag nopan"
+        aria-label={`${m.rootCollapsed ? "Expand" : "Collapse"} ${m.title}`}
+        title={m.rootCollapsed ? "Expand map" : "Collapse map"}
+        aria-expanded={!m.rootCollapsed}
+        onClick={(event) => {
+          event.stopPropagation();
+          change((map) => {
+            map.rootCollapsed = !map.rootCollapsed;
+          });
+        }}
+      >
+        <ChevronDown
+          size={18}
+          style={{ transform: m.rootCollapsed ? "rotate(-90deg)" : undefined }}
+        />
+      </button>
     </div>
   );
 }
@@ -352,40 +402,60 @@ const nodeTypes = {
   root: RootNode,
   note: NoteNode,
 };
-function MindTreeApp() {
+type ProjectView = "Mind Map" | "List";
+
+function MindTreeApp({ initialView }: { initialView: ProjectView }) {
   const { map, setInitial, change, undo, redo, past, future } = useMap();
   const [sharing, setSharing] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const finishEditing = useCallback(() => setEditing(null), []);
-  const add = useCallback((branchId?: string, taskId?: string) => {
-    const id = uid();
-    change((m) => {
-      if (branchId) {
-        const branch = m.branches.find((b) => b.id === branchId);
-        if (!branch) return;
-        const task: Task = { id, title: "New task", done: false };
-        const parent = taskId ? findTask(branch.tasks, taskId) : undefined;
-        if (taskId && !parent) return;
-        if (parent) { (parent.children ??= []).push(task); parent.collapsed = false; }
-        else branch.tasks.push(task);
-        branch.collapsed = false;
-      } else {
-        const siblings = attachedBranches(m).filter((b) => b.side === "right");
-        const branch: Branch = {
-          id, title: "New branch", color: colors[m.branches.length % colors.length],
-          icon: "leaf", side: "right", collapsed: false, archived: false,
-          position: { x: m.rootPosition.x + 340, y: 0 }, tasks: [],
-        };
-        branch.position.y = siblings.length
-          ? Math.max(...siblings.map((b) => b.position.y + categoryOffset(b).y)) + 130 - categoryOffset(branch).y
-          : m.rootPosition.y + 19 - categoryOffset(branch).y;
-        m.branches.push(branch);
-      }
-    });
-    setEditing(id);
-  }, [change]);
-  const [view, setView] = useState("Mind Map");
+  const add = useCallback(
+    (branchId?: string, taskId?: string) => {
+      const id = uid();
+      change((m) => {
+        m.rootCollapsed = false;
+        if (branchId) {
+          const branch = m.branches.find((b) => b.id === branchId);
+          if (!branch) return;
+          const task: Task = { id, title: "New task", done: false, createdAt: new Date().toISOString() };
+          const parent = taskId ? findTask(branch.tasks, taskId) : undefined;
+          if (taskId && !parent) return;
+          if (parent) {
+            (parent.children ??= []).push(task);
+            parent.collapsed = false;
+          } else branch.tasks.push(task);
+          branch.collapsed = false;
+        } else {
+          const siblings = attachedBranches(m).filter(
+            (b) => b.side === "right",
+          );
+          const branch: Branch = {
+            id,
+            title: "New branch",
+            color: colors[m.branches.length % colors.length],
+            icon: "leaf",
+            side: "right",
+            collapsed: false,
+            archived: false,
+            position: { x: m.rootPosition.x + 340, y: 0 },
+            tasks: [],
+          };
+          branch.position.y = siblings.length
+            ? Math.max(
+                ...siblings.map((b) => b.position.y + categoryOffset(b).y),
+              ) +
+              130 -
+              categoryOffset(branch).y
+            : m.rootPosition.y + 19 - categoryOffset(branch).y;
+          m.branches.push(branch);
+        }
+      });
+      setEditing(id);
+    },
+    [change],
+  );
+  const [view, setView] = useState<string>(initialView);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<"saved" | "saving" | "error">("saved");
   const [loadError, setLoadError] = useState("");
@@ -430,15 +500,20 @@ function MindTreeApp() {
     setTimeout(() => setToast(""), 3200);
   };
   useEffect(() => {
-    projectId.current = new URLSearchParams(window.location.search).get("project") || "default";
+    projectId.current =
+      new URLSearchParams(window.location.search).get("project") || "default";
     try {
-      const saved = JSON.parse(localStorage.getItem(`mind-tree-viewport:${projectId.current}`) || "null");
+      const saved = JSON.parse(
+        localStorage.getItem(`mind-tree-viewport:${projectId.current}`) ||
+          "null",
+      );
       if (
         saved &&
         Number.isFinite(saved.x) &&
         Number.isFinite(saved.y) &&
         Number.isFinite(saved.zoom) &&
-        saved.zoom >= 0.25 && saved.zoom <= 1.6
+        saved.zoom >= 0.25 &&
+        saved.zoom <= 1.6
       ) {
         viewport.current = { x: saved.x, y: saved.y, zoom: saved.zoom };
         setZoom(saved.zoom);
@@ -521,11 +596,21 @@ function MindTreeApp() {
       return layout.nodes.map((n) => ({
         ...n,
         selected: selected.has(n.id),
-        data: { ...n.data, open: setDialog, search, editing, add, finishEditing },
+        data: {
+          ...n.data,
+          open: setDialog,
+          search,
+          editing,
+          add,
+          finishEditing,
+        },
       }));
     });
   }, [layout, search, editing, add, finishEditing]);
-  const edges = useMemo(() => routeMapEdges(nodes, layout.edges), [nodes, layout.edges]);
+  const edges = useMemo(
+    () => routeMapEdges(nodes, layout.edges),
+    [nodes, layout.edges],
+  );
   const onNodesChange: OnNodesChange<MapNode> = (changes) =>
     setNodes((ns) => applyNodeChanges(changes, ns));
   function exportMap() {
@@ -588,104 +673,44 @@ function MindTreeApp() {
     );
   return (
     <div className="app-shell">
-      <header className="topbar">
+      <header className="topbar simplified-header">
         <a className="brand" href="/" aria-label="Mind Tree home">
           <Sprout size={29} strokeWidth={2} />
           <strong>
             Mind Tree<span className="brand-dot">.</span>
           </strong>
         </a>
-        <Projects mode="menu" activeId={projectId.current} activeTitle={map.title} canSwitch={status === "saved"} viewAll={() => setView("Spaces")} />
+        <Projects
+          mode="menu"
+          activeId={projectId.current}
+          activeTitle={map.title}
+          canSwitch={status === "saved"}
+          viewAll={() => setView("Spaces")}
+        />
         <nav className="top-nav" aria-label="Main navigation">
           {(
             [
               { title: "Mind Map", icon: Network },
-              { title: "Spaces", icon: Box },
-              { title: "Inbox", icon: Inbox },
-              { title: "Tags", icon: Tag },
-              { title: "Archive", icon: Archive },
+              { title: "List", icon: List },
             ] as const
-          ).map(({ title, icon: Icon }) => (
-            <button
+          ).map(({ title, icon: Icon }) => title === "Mind Map" || title === "List" ? (
+            <a
               key={title}
-              title={
-                title === "Inbox"
-                  ? `Inbox · ${incomplete.length} remaining`
-                  : title === "Spaces" ? "All projects" : title
-              }
-              aria-label={title === "Spaces" ? "All projects" : title}
+              href={`${title === "List" ? "/list" : "/map"}${projectId.current === "default" ? "" : `?project=${encodeURIComponent(projectId.current)}`}`}
+              title={status !== "saved" ? "Finish saving before switching views" : title}
+              aria-label={title}
               aria-current={view === title ? "page" : undefined}
-              className={`top-nav-item ${view === title ? "active" : ""}`}
-              onClick={() => {
-                setView(title);
-                setSearch("");
+              aria-disabled={status !== "saved"}
+              className={`top-nav-item project-view-tab ${view === title ? "active" : ""}`}
+              onClick={(event) => {
+                if (status !== "saved") event.preventDefault();
               }}
             >
               <Icon size={19} />
-              {title === "Inbox" && incomplete.length > 0 && (
-                <span className="inbox-indicator" />
-              )}
-            </button>
-          ))}
+              <span>{title === "Mind Map" ? "Map" : "List"}</span>
+            </a>
+          ) : null)}
         </nav>
-        {view === "Mind Map" && (
-        <div className="canvas-controls navigation-controls" role="toolbar" aria-label="Map controls">
-          <div className="control-group">
-            <button
-              className="icon-button"
-              title="Undo (⌘Z)"
-              disabled={!past.length}
-              onClick={undo}
-            >
-              <Undo2 size={19} />
-            </button>
-            <button
-              className="icon-button"
-              title="Redo (⌘⇧Z)"
-              disabled={!future.length}
-              onClick={redo}
-            >
-              <Redo2 size={19} />
-            </button>
-          </div>
-          <div className="control-group zoom-control">
-            <button
-              className="icon-button"
-              title="Zoom out"
-              onClick={() => flow.zoomOut({ duration: 180 })}
-            >
-              <Minus size={18} />
-            </button>
-            <button
-              className="zoom-value"
-              title="Fit map"
-              onClick={() =>
-                flow.fitView({ padding: 0.12, duration: 300 })
-              }
-            >
-              {Math.round(zoom * 100)}%
-            </button>
-            <button
-              className="icon-button"
-              title="Zoom in"
-              onClick={() => flow.zoomIn({ duration: 180 })}
-            >
-              <Plus size={18} />
-            </button>
-          </div>
-          <div className="control-group">
-            <button
-              className="icon-button"
-              title="Fit map to screen"
-              onClick={() =>
-                flow.fitView({ padding: 0.12, duration: 350 })
-              }
-            >
-              <Maximize size={18} />
-            </button>
-          </div>
-        </div>
-        )}
         <div className="global-search">
           <Search size={19} />
           <input
@@ -693,7 +718,7 @@ function MindTreeApp() {
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
-              setView("Mind Map");
+              if (view !== "List" && view !== "Mind Map") setView(initialView);
             }}
             placeholder="Search…"
             aria-label="Search nodes"
@@ -715,31 +740,78 @@ function MindTreeApp() {
           aria-label="Share this project"
           onClick={() => setSharing(true)}
         >
-          <Link2 size={20} />
+          <Link2 size={18} /><span>Share</span>
         </button>
-        <button
-          className="notification icon-button"
-          title="Activity"
-          onClick={() => setDialog({ type: "notifications" })}
-        >
-          <Bell size={21} />
-          <span />
-        </button>
-        <button
-          className="icon-button top-settings"
-          title="Settings"
-          aria-label="Settings"
-          onClick={() => setDialog({ type: "settings" })}
-        >
-          <Settings size={20} />
-        </button>
+
+        <HeaderMenu onSelect={(destination) => {
+          if (destination === "Settings") setDialog({ type: "settings" });
+          else { setView(destination); setSearch(""); }
+        }} remaining={incomplete.length} />
       </header>
       <main className="main-content">
+        {view === "Mind Map" && (
+          <div
+            className="canvas-controls floating-map-controls"
+            role="toolbar"
+            aria-label="Map controls"
+          >
+            <div className="control-group">
+              <button
+                className="icon-button"
+                title="Undo (⌘Z)"
+                disabled={!past.length}
+                onClick={undo}
+              >
+                <Undo2 size={19} />
+              </button>
+              <button
+                className="icon-button"
+                title="Redo (⌘⇧Z)"
+                disabled={!future.length}
+                onClick={redo}
+              >
+                <Redo2 size={19} />
+              </button>
+            </div>
+            <div className="control-group zoom-control">
+              <button
+                className="icon-button"
+                title="Zoom out"
+                onClick={() => flow.zoomOut({ duration: 180 })}
+              >
+                <Minus size={18} />
+              </button>
+              <button
+                className="zoom-value"
+                title="Fit map"
+                onClick={() => flow.fitView({ padding: 0.12, duration: 300 })}
+              >
+                {Math.round(zoom * 100)}%
+              </button>
+              <button
+                className="icon-button"
+                title="Zoom in"
+                onClick={() => flow.zoomIn({ duration: 180 })}
+              >
+                <Plus size={18} />
+              </button>
+            </div>
+            <div className="control-group">
+              <button
+                className="icon-button"
+                title="Fit map to screen"
+                onClick={() => flow.fitView({ padding: 0.12, duration: 350 })}
+              >
+                <Maximize size={18} />
+              </button>
+            </div>
+          </div>
+        )}
+
         {view === "Mind Map" ? (
           <>
             <div className="canvas-top">
               <div className="map-heading">
-                <span className="map-title">{map.title}</span>
                 <button
                   className={`save-status ${status === "error" ? "save-error" : ""}`}
                   title={
@@ -769,28 +841,44 @@ function MindTreeApp() {
                   </span>
                 </button>
               </div>
-
             </div>
-            <div
-              className={`flow-canvas ${panning ? "hand-tool" : ""}`}
-            >
+            <div className={`flow-canvas ${panning ? "hand-tool" : ""}`}>
               <ReactFlow<MapNode>
                 nodes={nodes}
                 edges={edges}
                 nodeTypes={nodeTypes}
                 onNodeClick={(event, node) => {
-                  if ((event.target as Element).closest("button, input, textarea, .react-flow__handle")) return;
+                  if (
+                    (event.target as Element).closest(
+                      "button, input, textarea, .react-flow__handle",
+                    )
+                  )
+                    return;
                   if (node.type === "root") setDialog({ type: "details" });
-                  else if (node.type === "branch") setDialog({ type: "details", branch: node.id });
-                  else if (node.type === "task") setDialog({ type: "details", branch: node.data.branch!.id, task: node.data.task!.id });
+                  else if (node.type === "branch")
+                    setDialog({ type: "details", branch: node.id });
+                  else if (node.type === "task")
+                    setDialog({
+                      type: "details",
+                      branch: node.data.branch!.id,
+                      task: node.data.task!.id,
+                    });
                 }}
                 onNodesChange={onNodesChange}
                 onNodeDrag={(_, node, movedNodes) => {
-                  const target = movedNodes.length > 1 ? undefined : findAttachTarget(map, node, flow.getNodes());
+                  const target =
+                    movedNodes.length > 1
+                      ? undefined
+                      : findAttachTarget(map, node, flow.getNodes());
                   const id = target?.id ?? null;
                   if (attachTarget.current === id) return;
                   attachTarget.current = id;
-                  setNodes((current) => current.map((item) => ({ ...item, className: item.id === id ? "attach-target" : undefined })));
+                  setNodes((current) =>
+                    current.map((item) => ({
+                      ...item,
+                      className: item.id === id ? "attach-target" : undefined,
+                    })),
+                  );
                 }}
                 onNodeDragStart={(_, n, movedNodes) => {
                   attachTarget.current = null;
@@ -812,18 +900,29 @@ function MindTreeApp() {
                     );
                   });
                   dragOrigins.current.clear();
-                  const target = moved.length === 1 ? findAttachTarget(map, n, flow.getNodes()) : undefined;
+                  const target =
+                    moved.length === 1
+                      ? findAttachTarget(map, n, flow.getNodes())
+                      : undefined;
                   attachTarget.current = null;
-                  setNodes((current) => current.map((item) => ({ ...item, className: undefined })));
+                  setNodes((current) =>
+                    current.map((item) => ({ ...item, className: undefined })),
+                  );
                   if (!changed) return;
-                  const sourceRef = treeNodeRef(n), targetRef = target && treeNodeRef(target);
+                  const sourceRef = treeNodeRef(n),
+                    targetRef = target && treeNodeRef(target);
                   if (sourceRef && targetRef) {
                     let attached = false;
                     change((m) => {
                       attached = attachNode(m, sourceRef, targetRef);
                       if (attached) alignMapNodes(m, flow.getNodes());
                     });
-                    if (attached) { notify("Node attached. Undo to restore its previous parent."); return; }
+                    if (attached) {
+                      notify(
+                        "Node attached. Undo to restore its previous parent.",
+                      );
+                      return;
+                    }
                   }
                   change((m) => {
                     settleNodeDrop(
@@ -840,12 +939,20 @@ function MindTreeApp() {
                 onMoveEnd={(_, v) => {
                   viewport.current = v;
                   try {
-                    localStorage.setItem(`mind-tree-viewport:${projectId.current}`, JSON.stringify(v));
+                    localStorage.setItem(
+                      `mind-tree-viewport:${projectId.current}`,
+                      JSON.stringify(v),
+                    );
                   } catch {
                     // Keep the current view in memory when browser storage is unavailable.
                   }
                 }}
                 panOnDrag
+                panOnScroll
+                panOnScrollMode={PanOnScrollMode.Free}
+                panOnScrollSpeed={1}
+                zoomOnScroll={false}
+                zoomOnPinch
                 panActivationKeyCode={dialog ? null : "Space"}
                 nodesDraggable={!panning}
                 nodeDragThreshold={0}
@@ -987,6 +1094,14 @@ function MindTreeApp() {
               <CircleHelp size={20} />
             </button>
           </>
+        ) : view === "List" ? (
+          <TaskList
+            map={map}
+            search={search}
+            open={(branch, task) => setDialog({ type: "details", branch, task })}
+            addTask={(branch) => setDialog({ type: "task", branch })}
+            addBranch={() => setDialog({ type: "branch" })}
+          />
         ) : (
           <div className="collection-view">
             <div className="collection-eyebrow">
@@ -1003,7 +1118,11 @@ function MindTreeApp() {
                     : "A little breathing room for the ideas you’ve put aside."}
             </p>
             {view === "Spaces" ? (
-              <Projects mode="page" activeId={projectId.current} canSwitch={status === "saved"} />
+              <Projects
+                mode="page"
+                activeId={projectId.current}
+                canSwitch={status === "saved"}
+              />
             ) : view === "Inbox" ? (
               <div className="inbox-list">
                 {incomplete.length ? (
@@ -1156,22 +1275,41 @@ function MindTreeApp() {
           {toast}
         </div>
       )}
-      {sharing && <ShareProject project={projectId.current} title={map.title} saved={status === "saved"} close={() => setSharing(false)} />}
-      {dialog?.type === "details" && (() => {
-        const branch = map.branches.find((b) => b.id === dialog.branch);
-        const node = dialog.task ? findTask(branch?.tasks ?? [], dialog.task) : branch ?? map;
-        if (!node) return null;
-        return <NodeDetails key={`${dialog.branch ?? "root"}:${dialog.task ?? ""}`} node={node}
-          close={() => setDialog(null)}
-          save={(content) => {
-            change((m) => {
-              const b = m.branches.find((item) => item.id === dialog.branch);
-              const target = dialog.task ? findTask(b?.tasks ?? [], dialog.task) : b ?? m;
-              if (target) Object.assign(target, content);
-            });
-            setDialog(null);
-          }} />;
-      })()}
+      {sharing && (
+        <ShareProject
+          project={projectId.current}
+          title={map.title}
+          saved={status === "saved"}
+          close={() => setSharing(false)}
+        />
+      )}
+      {dialog?.type === "details" &&
+        (() => {
+          const branch = map.branches.find((b) => b.id === dialog.branch);
+          const node = dialog.task
+            ? findTask(branch?.tasks ?? [], dialog.task)
+            : (branch ?? map);
+          if (!node) return null;
+          return (
+            <NodeDetails
+              key={`${dialog.branch ?? "root"}:${dialog.task ?? ""}`}
+              node={node}
+              close={() => setDialog(null)}
+              save={(content) => {
+                change((m) => {
+                  const b = m.branches.find(
+                    (item) => item.id === dialog.branch,
+                  );
+                  const target = dialog.task
+                    ? findTask(b?.tasks ?? [], dialog.task)
+                    : (b ?? m);
+                  if (target) Object.assign(target, content);
+                });
+                setDialog(null);
+              }}
+            />
+          );
+        })()}
       {dialog && dialog.type !== "details" && (
         <MapDialog
           dialog={dialog}
@@ -1271,7 +1409,7 @@ function MapDialog({
             (b) => b.side === side && !b.archived,
           );
           m.branches.push({
-            id: uid(),
+            id: uid(), createdAt: new Date().toISOString(),
             title: title.trim(),
             color,
             icon,
@@ -1300,7 +1438,7 @@ function MapDialog({
         if (task) {
           findTask(b.tasks, task.id)!.title = title.trim();
         } else {
-          b.tasks.push({ id: uid(), title: title.trim(), done: false });
+          b.tasks.push({ id: uid(), createdAt: new Date().toISOString(), title: title.trim(), done: false });
           b.collapsed = false;
         }
       });
@@ -1525,7 +1663,7 @@ function MapDialog({
                               t.children = [
                                 ...(t.children || []),
                                 {
-                                  id: uid(),
+                                  id: uid(), createdAt: new Date().toISOString(),
                                   title: subtask.trim(),
                                   done: false,
                                 },
@@ -1550,7 +1688,7 @@ function MapDialog({
                           t.collapsed = false;
                           t.children = [
                             ...(t.children || []),
-                            { id: uid(), title: subtask.trim(), done: false },
+                            { id: uid(), createdAt: new Date().toISOString(), title: subtask.trim(), done: false },
                           ];
                         });
                         setSubtask("");
@@ -1697,9 +1835,10 @@ function MapDialog({
               <p>
                 Drag tasks independently. Drag a category to carry its tasks, or
                 the center to move the tree. Double-click a category to edit it.
-                Click a task name to add smaller steps. Scroll to zoom. Drag
-                empty canvas to pan, or hold Space and drag over a node. Hold
-                Shift and drag to select multiple nodes.
+                Click a task name to add smaller steps. Two-finger scroll pans
+                in any direction; pinch to zoom. Drag empty canvas to pan, or
+                hold Space and drag over a node. Hold Shift and drag to select
+                multiple nodes.
               </p>
             </div>
           </>
@@ -1743,10 +1882,10 @@ function MapDialog({
     </div>
   );
 }
-export default function MindTree() {
+export default function MindTree({ initialView = "Mind Map" }: { initialView?: ProjectView }) {
   return (
     <ReactFlowProvider>
-      <MindTreeApp />
+      <MindTreeApp initialView={initialView} />
     </ReactFlowProvider>
   );
 }

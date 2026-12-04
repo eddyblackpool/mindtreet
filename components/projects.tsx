@@ -42,7 +42,8 @@ export function Projects({ mode, activeId, activeTitle, canSwitch, viewAll }: {
   }, [open, mode]);
   function navigate(id: string) {
     if (!canSwitch || creating) return;
-    window.location.assign(id === "default" ? "/" : `/?project=${encodeURIComponent(id)}`);
+    const page = window.location.pathname === "/list" ? "/list" : "/map";
+    window.location.assign(id === "default" ? page : `${page}?project=${encodeURIComponent(id)}`);
   }
   async function create(event: React.FormEvent) {
     event.preventDefault();
@@ -54,7 +55,8 @@ export function Projects({ mode, activeId, activeTitle, canSwitch, viewAll }: {
       });
       const project = await response.json();
       if (!response.ok) throw Error(project.error || "Could not create project.");
-      window.location.assign(`/?project=${encodeURIComponent(project.id)}`);
+      const page = window.location.pathname === "/list" ? "/list" : "/map";
+      window.location.assign(`${page}?project=${encodeURIComponent(project.id)}`);
     } catch (error) { setError((error as Error).message); setCreating(false); }
   }
   const content = <>

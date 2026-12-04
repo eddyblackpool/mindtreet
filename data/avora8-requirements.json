@@ -18,7 +18,7 @@
     }
   },
   "launchTarget": "February 2027",
-  "scopeNote": "Every requested capability is indexed. Explore and later items are not committed launch scope. Delivery/audit tasks are tracked separately in Week one.",
+  "scopeNote": "All requested capabilities indexed. Launch phase means requested platform scope, not a confirmed February commitment. Other models are ongoing; explore and later items are not committed launch scope. Delivery requirements are separate.",
   "requirements": [
     {
       "id": "avora-feature-easy",
@@ -185,7 +185,7 @@
       "id": "avora-feature-other-models",
       "feature": "Support other leading models over time",
       "branch": "avora-intelligence",
-      "phase": "launch",
+      "phase": "ongoing",
       "source": "vision"
     },
     {
@@ -211,7 +211,7 @@
     },
     {
       "id": "avora-feature-directory",
-      "feature": "Finish all 22 app cards honestly",
+      "feature": "Complete the Apps section and its 22 cards",
       "branch": "avora-apps",
       "phase": "launch",
       "source": "brief"

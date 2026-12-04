@@ -4,6 +4,7 @@ export function sharedMap(map: MindMap): MindMap {
   const task = (item: Task): Task => ({
     id: item.id,
     title: item.title,
+    createdAt: item.createdAt,
     done: item.done,
     collapsed: false,
     side: item.side,
@@ -14,6 +15,7 @@ export function sharedMap(map: MindMap): MindMap {
   });
   return {
     title: map.title,
+    createdAt: map.createdAt,
     rootPosition: map.rootPosition,
     notes: [],
     description: map.description,
@@ -21,6 +23,7 @@ export function sharedMap(map: MindMap): MindMap {
     branches: attachedBranches(map).map((branch) => ({
       id: branch.id,
       title: branch.title,
+      createdAt: branch.createdAt,
       color: branch.color,
       icon: branch.icon,
       side: branch.side,

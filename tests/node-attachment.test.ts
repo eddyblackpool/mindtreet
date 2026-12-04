@@ -29,7 +29,10 @@ test("attaching across branches preserves the complete subtree and saves its new
   assert.equal(map.branches[1].collapsed, false);
   const restored = JSON.parse(JSON.stringify(map));
   assert.ok(validMap(restored));
-  assert.equal(createAlignedMapLayout(restored).nodes.find((n) => n.id === taskNodeId("b", "one"))!.parentId, taskNodeId("b", "three"));
+  assert.equal(findTask(restored.branches[1].tasks, "three")!.children![0].id, "one");
+  const layout = createAlignedMapLayout(restored);
+  assert.ok(layout.nodes.some((n) => n.id === taskNodeId("b", "three")));
+  assert.equal(layout.nodes.find((n) => n.id === taskNodeId("b", "one"))!.parentId, taskNodeId("b", "three"));
 });
 test("tasks can move to another category and categories can become nested tasks", () => {
   const map = fixture();

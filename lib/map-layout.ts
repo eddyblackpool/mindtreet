@@ -1,6 +1,7 @@
 import type { Edge, Node } from "@xyflow/react";
 import {
   attachedBranches,
+  isTaskComplete,
   findTask,
   type Branch,
   type MindMap,
@@ -39,7 +40,7 @@ export function createMapLayout(map: MindMap): {
     },
   ];
   const edges: Edge[] = [];
-  for (const branch of attachedBranches(map)) {
+  for (const branch of map.rootCollapsed ? [] : attachedBranches(map)) {
     const offset = categoryOffset(branch);
     nodes.push({
       id: branch.id,
@@ -65,7 +66,7 @@ export function createMapLayout(map: MindMap): {
     if (branch.collapsed) continue;
     // Allocate a row for each leaf so expanded subtrees do not overlap.
     const rows = (task: Task): number =>
-      !task.collapsed && task.children?.length
+      task.children?.length
         ? task.children.reduce((sum, child) => sum + rows(child), 0)
         : 1;
     let row = 0;
@@ -90,7 +91,6 @@ export function createMapLayout(map: MindMap): {
         style: { stroke: branch.color, strokeWidth: 1.5 },
         selectable: false,
       });
-      if (task.collapsed) return;
       let childRow = 0;
       for (const child of task.children ?? []) {
         addTask(child, id, {
@@ -276,6 +276,11 @@ export function createAlignedMapLayout(map: MindMap) {
   const aligned = structuredClone(map);
   alignMapNodes(aligned);
   return createMapLayout(aligned);
+}
+
+/** Shared maps show the same connected child nodes as the editor. */
+export function createSharedMapLayout(map: MindMap) {
+  return createAlignedMapLayout(map);
 }
 
 /** A drop changes side and sibling order; the tree then settles back into columns. */

@@ -28,6 +28,17 @@ test("branch hit area is the visible category, not the surrounding task cluster"
   assert.equal(branch.width, 207);
   assert.equal(branch.height, 80);
 });
+test("collapsing the root hides branches and tasks and expanding restores them", () => {
+  const map = fixture();
+  const expanded = createMapLayout(map);
+  map.rootCollapsed = true;
+  const collapsed = createMapLayout(map);
+  assert.deepEqual(collapsed.nodes.map((node) => node.id), ["root"]);
+  assert.deepEqual(collapsed.edges, []);
+  assert.ok(validMap(JSON.parse(JSON.stringify(map))));
+  map.rootCollapsed = false;
+  assert.deepEqual(createMapLayout(map), expanded);
+});
 test("each visible task is an independent node parented to its category", () => {
   const map = fixture();
   const { nodes } = createMapLayout(map);
@@ -286,7 +297,7 @@ test("moving a child across its parent reconnects on the right and aligns its si
   assert.equal(aligned[0].position.x, aligned[1].position.x);
 });
 
-import { createAlignedMapLayout, alignMapNodes, routeMapEdges } from "../lib/map-layout";
+import { createSharedMapLayout, createAlignedMapLayout, alignMapNodes, routeMapEdges } from "../lib/map-layout";
 test("connections switch ports during a drag before positions are saved", () => {
   const { nodes, edges } = createAlignedMapLayout(fixture());
   const branch = nodes.find((node) => node.id === "work")!;
@@ -338,26 +349,21 @@ test("mixed directions and expanded nested subtrees never overlap", () => {
   }
 });
 
-test("collapsing a task hides its entire subtree and expansion restores saved descendants", () => {
+test("subtasks remain connected canvas nodes even with legacy collapsed flags", () => {
   const map = fixture();
-  map.branches[0].tasks[0].children = [{ id: "child", title: "Child", done: true, collapsed: true,
-    children: [{ id: "grandchild", title: "Grandchild", done: false }] }];
   const parent = map.branches[0].tasks[0];
-  const before = structuredClone(parent.children);
   parent.collapsed = true;
-  let layout = createAlignedMapLayout(map);
-  assert.ok(layout.nodes.some((n) => n.id === taskNodeId("work", "one")));
-  assert.equal(layout.nodes.some((n) => n.id === taskNodeId("work", "child")), false);
-  assert.equal(layout.edges.some((e) => e.target === taskNodeId("work", "child")), false);
-  const restored = JSON.parse(JSON.stringify(map));
-  assert.ok(validMap(restored));
-  restored.branches[0].tasks[0].collapsed = false;
-  layout = createAlignedMapLayout(restored);
-  assert.ok(layout.nodes.some((n) => n.id === taskNodeId("work", "child")));
-  assert.equal(layout.nodes.some((n) => n.id === taskNodeId("work", "grandchild")), false);
-  assert.deepEqual(parent.children, before);
-  restored.branches[0].tasks[0].children![0].collapsed = false;
-  assert.ok(createAlignedMapLayout(restored).nodes.some((n) => n.id === taskNodeId("work", "grandchild")));
-  Reflect.set(restored.branches[0].tasks[0], "collapsed", "invalid");
-  assert.equal(validMap(restored), false);
+  parent.children = [{ id: "child", title: "Child", done: true, collapsed: true,
+    children: [{ id: "grandchild", title: "Grandchild", done: true }] }];
+  const original = structuredClone(map);
+  for (const layout of [createAlignedMapLayout(map), createSharedMapLayout(map)]) {
+    assert.equal(layout.nodes.find((n) => n.id === taskNodeId("work", "child"))?.parentId,
+      taskNodeId("work", "one"));
+    assert.equal(layout.nodes.find((n) => n.id === taskNodeId("work", "grandchild"))?.parentId,
+      taskNodeId("work", "child"));
+    for (const id of ["child", "grandchild"]) {
+      assert.ok(layout.edges.some((e) => e.target === taskNodeId("work", id)));
+    }
+  }
+  assert.deepEqual(map, original);
 });

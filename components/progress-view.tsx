@@ -19,7 +19,7 @@ function TaskProgress({ task }: { task: Task }) {
   const label = (
     <>
       <span className={`progress-task-icon ${done ? "done" : ""}`}>
-        {done ? <Check size={13} /> : <span />}
+        {done ? <Check size={15} strokeWidth={3} /> : <span />}
       </span>
       <span className="progress-task-name">{task.title}</span>
       {task.children?.length ? (
