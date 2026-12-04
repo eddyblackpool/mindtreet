@@ -349,21 +349,20 @@ test("mixed directions and expanded nested subtrees never overlap", () => {
   }
 });
 
-test("subtasks remain connected canvas nodes even with legacy collapsed flags", () => {
+test("collapsed subtasks survive saving and hide descendants until expanded", () => {
   const map = fixture();
   const parent = map.branches[0].tasks[0];
   parent.collapsed = true;
-  parent.children = [{ id: "child", title: "Child", done: true, collapsed: true,
-    children: [{ id: "grandchild", title: "Grandchild", done: true }] }];
-  const original = structuredClone(map);
-  for (const layout of [createAlignedMapLayout(map), createSharedMapLayout(map)]) {
-    assert.equal(layout.nodes.find((n) => n.id === taskNodeId("work", "child"))?.parentId,
-      taskNodeId("work", "one"));
-    assert.equal(layout.nodes.find((n) => n.id === taskNodeId("work", "grandchild"))?.parentId,
-      taskNodeId("work", "child"));
-    for (const id of ["child", "grandchild"]) {
-      assert.ok(layout.edges.some((e) => e.target === taskNodeId("work", id)));
-    }
-  }
-  assert.deepEqual(map, original);
+  parent.children = [{ id: "child", title: "Child", done: false, collapsed: true,
+    children: [{ id: "grandchild", title: "Grandchild", done: false }] }];
+  const restored: MindMap = JSON.parse(JSON.stringify(map));
+  assert.ok(validMap(restored));
+  const visible = () => createAlignedMapLayout(restored).nodes.map((node) => node.id);
+  assert.ok(visible().includes(taskNodeId("work", "one")));
+  assert.ok(!visible().includes(taskNodeId("work", "child")));
+  restored.branches[0].tasks[0].collapsed = false;
+  assert.ok(visible().includes(taskNodeId("work", "child")));
+  assert.ok(!visible().includes(taskNodeId("work", "grandchild")));
+  restored.branches[0].tasks[0].children![0].collapsed = false;
+  assert.ok(visible().includes(taskNodeId("work", "grandchild")));
 });

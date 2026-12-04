@@ -9,7 +9,11 @@ export type NodeContent = {
   description?: string;
   attachments?: NodeAttachment[];
 };
+export type TaskStatus = "todo" | "in-progress" | "blocked" | "done";
+export const taskStatuses: Record<TaskStatus, string> = { todo: "Todo", "in-progress": "In progress", blocked: "Blocked", done: "Done" };
 export type Task = NodeContent & {
+  tags?: string[];
+  status?: Exclude<TaskStatus, "done">;
   id: string;
   title: string;
   done: boolean;
@@ -81,6 +85,8 @@ export function validMap(value: unknown): value is MindMap {
     str(v.id) &&
     str(v.title) &&
     typeof v.done === "boolean" &&
+    (v.status === undefined || v.status === "todo" || v.status === "in-progress" || v.status === "blocked") &&
+    (v.tags === undefined || (Array.isArray(v.tags) && v.tags.length <= 20 && v.tags.every((tag) => typeof tag === "string" && tag.trim().length > 0 && tag.length <= 40))) &&
     (v.collapsed === undefined || typeof v.collapsed === "boolean") &&
     (v.side === undefined || v.side === "left" || v.side === "right") &&
     (v.position === undefined || pos(v.position)) &&
@@ -150,4 +156,18 @@ export function removeTask(tasks: Task[], id: string): Task[] {
 export function isTaskComplete(task: Task): boolean {
   const stats = countTasks([task]);
   return stats.total > 0 && stats.done === stats.total;
+}
+
+export function taskStatus(task: Task): TaskStatus {
+  if (isTaskComplete(task)) return "done";
+  return task.status ?? (task.children?.length ? "in-progress" : "todo");
+}
+
+export function setTaskStatus(task: Task, status: TaskStatus) {
+  task.done = status === "done";
+  task.status = status === "done" ? "todo" : status;
+  // A parent's completion is calculated from its leaves.
+  if (task.children?.length) {
+    for (const child of task.children) setTaskStatus(child, status);
+  }
 }

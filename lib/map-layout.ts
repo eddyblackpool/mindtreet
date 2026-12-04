@@ -66,7 +66,7 @@ export function createMapLayout(map: MindMap): {
     if (branch.collapsed) continue;
     // Allocate a row for each leaf so expanded subtrees do not overlap.
     const rows = (task: Task): number =>
-      task.children?.length
+      !task.collapsed && task.children?.length
         ? task.children.reduce((sum, child) => sum + rows(child), 0)
         : 1;
     let row = 0;
@@ -91,6 +91,7 @@ export function createMapLayout(map: MindMap): {
         style: { stroke: branch.color, strokeWidth: 1.5 },
         selectable: false,
       });
+      if (task.collapsed) return;
       let childRow = 0;
       for (const child of task.children ?? []) {
         addTask(child, id, {

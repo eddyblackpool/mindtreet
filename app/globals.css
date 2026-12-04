@@ -3647,9 +3647,13 @@ a {
 }
 
 .issue-status.complete {
-  background: #9670c9;
-  border-color: #9670c9;
-  color: white;
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.issue-status.complete:hover {
+  background: #bbf7d0;
 }
 
 .issue-status:disabled {
@@ -3677,7 +3681,7 @@ a {
 }
 
 .issue-state.complete {
-  color: #8c69b4;
+  color: #15803d;
 }
 
 .issue-add {
@@ -4170,3 +4174,19 @@ a {
     gap: 4px;
   }
 }
+.editable-task-list .issue-delete {
+  flex-shrink: 0;
+  color: var(--muted);
+  margin-left: 0;
+}
+
+.editable-task-list .issue-delete:hover,
+.editable-task-list .issue-delete:focus-visible {
+  color: #c0392b;
+  background: #fff0ee;
+}
+
+.issue-tags { display: flex; flex-wrap: wrap; gap: 4px; max-width: 240px; }
+.issue-tag { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: #eeebf7; color: #62517d; overflow-wrap: anywhere; }
+.editable-task-list .issue-status-select { display: block; flex-shrink: 0; width: 105px; border: 1px solid var(--line); border-radius: 5px; padding: 4px; background: white; }
+@media (max-width: 700px) { .issue-tags { max-width: 100px; } }

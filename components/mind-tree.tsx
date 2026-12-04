@@ -82,6 +82,10 @@ import { NodeDetails } from "@/components/node-details";
 import {
   type Branch,
   type Task,
+  type TaskStatus,
+  taskStatuses,
+  taskStatus,
+  setTaskStatus,
   type MindMap,
   countTasks,
   findTask,
@@ -260,6 +264,23 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
       className={`task-row ${done ? "is-done" : ""} ${match ? "search-match" : ""} ${selected ? "task-selected" : ""}`}
     >
       <TreeHandles color={b.color} />
+      {nested && (
+        <button
+          className="icon-button nodrag nopan"
+          aria-label={`${task.collapsed ? "Expand" : "Collapse"} ${task.title}`}
+          aria-expanded={!task.collapsed}
+          onClick={(event) => {
+            event.stopPropagation();
+            change((map) => {
+              const branch = map.branches.find((item) => item.id === b.id);
+              const target = branch && findTask(branch.tasks, task.id);
+              if (target) target.collapsed = !target.collapsed;
+            });
+          }}
+        >
+          <ChevronRight size={14} style={{ transform: task.collapsed ? undefined : "rotate(90deg)" }} />
+        </button>
+      )}
       <button
         className={`nodrag task-check ${done ? "checked" : ""}`}
         aria-label={`${done ? "Uncheck" : "Complete"} ${task.title}${nested ? " and its subtasks" : ""}`}
@@ -1359,6 +1380,8 @@ function MapDialog({
       map.branches.find((b) => !b.archived && !b.detached)?.id ||
       "",
   );
+  const [tags, setTags] = useState(task?.tags?.join(", ") ?? "");
+  const [status, setTaskStatusValue] = useState<TaskStatus>(task ? taskStatus(task) : "todo");
   const [subtask, setSubtask] = useState("");
   const [mapTitle, setMapTitle] = useState(map.title);
   const [workspaceName, setWorkspaceName] = useState(
@@ -1433,12 +1456,20 @@ function MapDialog({
         setError("Add a branch before adding a task.");
         return;
       }
+      const parsedTags = [...new Set(tags.split(",").map((tag) => tag.trim()).filter(Boolean))];
+      if (parsedTags.length > 20 || parsedTags.some((tag) => tag.length > 40)) {
+        setError("Use up to 20 tags, with at most 40 characters each.");
+        return;
+      }
       change((m) => {
         const b = m.branches.find((b) => b.id === branchId)!;
         if (task) {
-          findTask(b.tasks, task.id)!.title = title.trim();
+          const target = findTask(b.tasks, task.id)!;
+          target.title = title.trim();
+          target.tags = parsedTags;
+          if (status !== taskStatus(target)) setTaskStatus(target, status);
         } else {
-          b.tasks.push({ id: uid(), createdAt: new Date().toISOString(), title: title.trim(), done: false });
+          b.tasks.push({ id: uid(), createdAt: new Date().toISOString(), title: title.trim(), tags: parsedTags, done: status === "done", status: status === "done" ? "todo" : status });
           b.collapsed = false;
         }
       });
@@ -1622,6 +1653,17 @@ function MapDialog({
                     setError("");
                   }}
                 />
+              </label>
+              <label>
+                Status
+                <select value={status} onChange={(event) => setTaskStatusValue(event.target.value as TaskStatus)}>
+                  {Object.entries(taskStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label>
+                Tags
+                <input value={tags} onChange={(event) => setTags(event.target.value)} placeholder="e.g. Work, Urgent" aria-describedby="task-tags-help" />
+                <small id="task-tags-help">Separate tags with commas. Up to 20 tags, 40 characters each.</small>
               </label>
               {!task && (
                 <label>

@@ -3,8 +3,8 @@
 import { AddedTime } from "@/components/added-time";
 
 import { useState, type CSSProperties, type DragEvent } from "react";
-import { Check, ChevronRight, GripVertical, List, Plus } from "lucide-react";
-import { countTasks, findTask, percent, type Branch, type MindMap, type Task } from "@/lib/model";
+import { Check, ChevronRight, GripVertical, List, Plus, Trash2 } from "lucide-react";
+import { taskStatus, taskStatuses, setTaskStatus, type TaskStatus, countTasks, findTask, percent, removeTask, type Branch, type MindMap, type Task } from "@/lib/model";
 import { adjacentListItem, moveListItem, type ListItem, type ListPlacement } from "@/lib/list-order";
 import { useMap } from "@/lib/store";
 
@@ -15,7 +15,6 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
   addTask: (branch: string) => void;
   addBranch: () => void;
 }) {
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const change = useMap((state) => state.change);
   const [dragging, setDragging] = useState<ListItem | null>(null);
   const [drop, setDrop] = useState<{ key: string; placement: ListPlacement } | null>(null);
@@ -29,13 +28,21 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
       return;
     }
     change((current) => { moveListItem(current, source, target, placement); });
-    if (source.task) setCollapsed((previous) => {
-      const next = new Set(previous);
-      next.delete(target.branch);
-      if (placement === "inside" && target.task) next.delete(target.task);
-      return next;
-    });
     setAnnouncement("Moved. Changes save automatically. Use undo to restore the previous order.");
+  }
+  function deleteItem(item: ListItem, title: string) {
+    change((draft) => {
+      if (item.task) {
+        const branch = draft.branches.find((branch) => branch.id === item.branch);
+        if (branch) branch.tasks = removeTask(branch.tasks, item.task);
+      } else {
+        draft.branches = draft.branches.filter((branch) => branch.id !== item.branch);
+      }
+    });
+    setAnnouncement(`Deleted ${title} and its contents. Use undo to restore it.`);
+  }
+  function deleteButton(item: ListItem, title: string) {
+    return <button className="icon-button issue-delete" aria-label={`Delete ${item.task ? "task" : "branch"} ${title} and its contents`} title={`Delete ${item.task ? "task" : "branch"}`} onClick={() => deleteItem(item, title)}><Trash2 size={14} /></button>;
   }
   function controls(item: ListItem, title: string) {
     return <span className="issue-move-controls">
@@ -90,15 +97,15 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
     return drop?.key === keyOf(item) ? ` issue-drop-${drop.placement}` : "";
   }
   const query = search.trim().toLowerCase();
-  const matches = (task: Task): boolean => task.title.toLowerCase().includes(query) || !!task.children?.some(matches);
+  const matches = (task: Task): boolean => task.title.toLowerCase().includes(query) || !!task.tags?.some((tag) => tag.toLowerCase().includes(query)) || !!task.children?.some(matches);
   const branches = map.branches.filter((branch) => !branch.archived && !branch.detached);
   const visible = branches.filter((branch) => !query || branch.title.toLowerCase().includes(query) || branch.tasks.some(matches));
   const stats = countTasks(branches.flatMap((branch) => branch.tasks));
-  function toggle(id: string) {
-    setCollapsed((previous) => {
-      const next = new Set(previous);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      return next;
+  function toggle(branchId: string, taskId?: string) {
+    change((draft) => {
+      const branch = draft.branches.find((item) => item.id === branchId);
+      const target = taskId && branch ? findTask(branch.tasks, taskId) : branch;
+      if (target) target.collapsed = !target.collapsed;
     });
   }
   function rows(tasks: Task[], branch: Branch, depth = 0, showAll = false): React.ReactNode {
@@ -109,17 +116,25 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
       return <li key={task.id}>
         <div className={`issue-row ${done ? "issue-done" : ""}${dropClass({ branch: branch.id, task: task.id })}`} style={{ "--issue-depth": depth } as CSSProperties} {...dropHandlers({ branch: branch.id, task: task.id })}>
           {controls({ branch: branch.id, task: task.id }, task.title)}
-          {nested ? <button className="issue-expand" aria-label={`${collapsed.has(task.id) ? "Expand" : "Collapse"} ${task.title}`} aria-expanded={!!query || !collapsed.has(task.id)} onClick={() => toggle(task.id)}><ChevronRight size={14} style={{ transform: query || !collapsed.has(task.id) ? "rotate(90deg)" : undefined }} /></button> : <span className="issue-expand" />}
+          {nested ? <button className="issue-expand" aria-label={`${task.collapsed ? "Expand" : "Collapse"} ${task.title}`} aria-expanded={!!query || !task.collapsed} onClick={() => toggle(branch.id, task.id)}><ChevronRight size={14} style={{ transform: query || !task.collapsed ? "rotate(90deg)" : undefined }} /></button> : <span className="issue-expand" />}
           <button className={`issue-status ${done ? "complete" : ""}`} disabled={nested} aria-label={nested ? `${progress.done} of ${progress.total} steps completed` : `${done ? "Uncheck" : "Complete"} ${task.title}`} onClick={() => change((draft) => {
             const target = findTask(draft.branches.find((item) => item.id === branch.id)!.tasks, task.id);
-            if (target) target.done = !target.done;
-          })}>{done && <Check size={11} />}</button>
+            if (target) setTaskStatus(target, target.done ? "todo" : "done");
+          })}>{done && <Check size={11} strokeWidth={3} />}</button>
           <button className="issue-title" onClick={() => open(branch.id, task.id)}>{task.title}</button>
+          {!!task.tags?.length && <span className="issue-tags">{task.tags.map((tag) => <span className="issue-tag" key={tag}>{tag}</span>)}</span>}
           <AddedTime createdAt={task.createdAt} />
           {nested && <span className="issue-count">{progress.done}/{progress.total}</span>}
-          <span className={`issue-state ${done ? "complete" : ""}`}>{done ? "Done" : nested ? "In progress" : "Todo"}</span>
+          <select className={`issue-state issue-status-select ${done ? "complete" : ""}`} aria-label={`Status of ${task.title}`} value={taskStatus(task)} onChange={(event) => {
+            const status = event.target.value as TaskStatus;
+            change((draft) => {
+              const target = findTask(draft.branches.find((item) => item.id === branch.id)?.tasks ?? [], task.id);
+              if (target) setTaskStatus(target, status);
+            });
+          }}>{Object.entries(taskStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+          {deleteButton({ branch: branch.id, task: task.id }, task.title)}
         </div>
-        {nested && (query || !collapsed.has(task.id)) && <ul>{rows(task.children!, branch, depth + 1, showAll || task.title.toLowerCase().includes(query))}</ul>}
+        {nested && (query || !task.collapsed) && <ul>{rows(task.children!, branch, depth + 1, showAll || task.title.toLowerCase().includes(query))}</ul>}
       </li>;
     });
   }
@@ -133,7 +148,7 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
     <div className="issue-columns"><span>Task</span><span>Status</span></div>
     {visible.map((branch) => {
       const progress = countTasks(branch.tasks);
-      const expanded = !draggingSection && (!!query || !collapsed.has(branch.id));
+      const expanded = !draggingSection && (!!query || !branch.collapsed);
       return <section className="issue-group" key={branch.id} aria-label={branch.title}>
         <div className={`issue-group-header${dropClass({ branch: branch.id })}`} {...dropHandlers({ branch: branch.id })}>
           {controls({ branch: branch.id }, branch.title)}
@@ -143,6 +158,7 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
           <AddedTime createdAt={branch.createdAt} />
           <span className="issue-count">{progress.done}/{progress.total}</span>
           <button className="icon-button" onClick={() => addTask(branch.id)} aria-label={`Add task to ${branch.title}`}><Plus size={15} /></button>
+          {deleteButton({ branch: branch.id }, branch.title)}
         </div>
         {expanded && <><ul>{rows(branch.tasks, branch, 0, !!query && branch.title.toLowerCase().includes(query))}</ul>{!branch.tasks.length && <button className="issue-add" onClick={() => addTask(branch.id)}><Plus size={14} /> Add a task</button>}</>}
       </section>;
