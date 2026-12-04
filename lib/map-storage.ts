@@ -16,6 +16,7 @@ import {
   BlobPreconditionFailedError,
 } from "@vercel/blob";
 import { validMap, type MindMap } from "./model";
+import { database } from "./postgres-storage";
 const directory = path.join(process.cwd(), "data");
 const file = path.join(directory, "mind-tree.json");
 export const SHARED_MAP_PATH = "mind-tree/avora8.json";
@@ -56,6 +57,13 @@ export async function readMapStorage(projectId = "default"): Promise<{
   revision: string;
   updatedAt: string | null;
   mode: "file" | "shared";
+}> {
+  projectLocation(projectId);
+  if (process.env.DATABASE_URL) return database().read(projectId);
+  return readLegacyMapStorage(projectId);
+}
+export async function readLegacyMapStorage(projectId = "default"): Promise<{
+  map: MindMap; revision: string; updatedAt: string | null; mode: "file" | "shared";
 }> {
   const location = projectLocation(projectId);
   if (process.env.VERCEL) {
@@ -103,6 +111,11 @@ export async function writeMapStorage(
 ) {
   const location = projectLocation(projectId);
   const updatedAt = new Date().toISOString();
+  if (process.env.DATABASE_URL) {
+    const saved = await database().write(projectId, map, revision);
+    if (!saved) throw new MapConflictError();
+    return { revision: saved.revision, updatedAt: saved.updatedAt };
+  }
   if (process.env.VERCEL) {
     if (!process.env.BLOB_READ_WRITE_TOKEN) throw new StorageSetupError();
     if (!revision) throw new MapConflictError();
@@ -148,6 +161,10 @@ export async function writeMapStorage(
 }
 
 export async function listProjects() {
+  if (process.env.DATABASE_URL) return database().list();
+  return listLegacyProjects();
+}
+export async function listLegacyProjects() {
   const ids = ["default"];
   if (process.env.VERCEL) {
     if (!process.env.BLOB_READ_WRITE_TOKEN) throw new StorageSetupError();
@@ -174,7 +191,7 @@ export async function listProjects() {
   }
   return Promise.all(
     ids.map(async (id) => {
-      const { map, updatedAt } = await readMapStorage(id);
+      const { map, updatedAt } = await readLegacyMapStorage(id);
       return {
         id,
         title: map.title,
