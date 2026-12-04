@@ -1,35 +1,47 @@
-import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
-import path from "node:path";
 import { validMap } from "@/lib/model";
+import { requestRole, sameOrigin } from "@/lib/access";
+import {
+  readMapStorage,
+  writeMapStorage,
+  MapConflictError,
+  StorageSetupError,
+  validProjectId,
+} from "@/lib/map-storage";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-const directory = path.join(process.cwd(), "data");
-const file = path.join(directory, "mind-tree.json");
-let queue: Promise<void> = Promise.resolve();
-export async function GET() {
+export async function GET(request?: Request) {
+  if (requestRole(request) !== "editor")
+    return Response.json({ error: "Editor access required." }, { status: 401 });
+  const projectId = request ? new URL(request.url).searchParams.get("project") ?? "default" : "default";
+  if (!validProjectId(projectId)) return Response.json({ error: "Invalid project." }, { status: 400 });
   try {
-    return Response.json(JSON.parse(await readFile(file, "utf8")), {
+    const stored = await readMapStorage(projectId);
+    return Response.json(stored.map, {
       headers: {
-        "Cache-Control": "no-store",
-        "X-Mind-Tree-Storage": process.env.VERCEL ? "browser" : "file",
+        "Cache-Control": "private, no-store",
+        "X-Mind-Tree-Storage": stored.mode,
+        ETag: stored.revision,
       },
     });
-  } catch {
+  } catch (error) {
     return Response.json(
-      { error: "Could not read the local map file." },
-      { status: 500 },
+      {
+        error:
+          error instanceof StorageSetupError
+            ? error.message
+            : "Could not open the project map.",
+      },
+      { status: 503 },
     );
   }
 }
 export async function PUT(request: Request) {
-  if (process.env.VERCEL)
-    return Response.json(
-      {
-        error:
-          "Hosted maps are saved in your browser. Export JSON to transfer your edits.",
-      },
-      { status: 405, headers: { Allow: "GET" } },
-    );
+  if (requestRole(request) !== "editor")
+    return Response.json({ error: "Editor access required." }, { status: 403 });
+  if (!sameOrigin(request))
+    return Response.json({ error: "Invalid request origin." }, { status: 403 });
+  const projectId = new URL(request.url).searchParams.get("project") ?? "default";
+  if (!validProjectId(projectId)) return Response.json({ error: "Invalid project." }, { status: 400 });
   try {
     const raw = await request.text();
     if (raw.length > 1_000_000)
@@ -42,21 +54,21 @@ export async function PUT(request: Request) {
     }
     if (!validMap(data))
       return Response.json({ error: "Invalid map format." }, { status: 400 });
-    const operation = queue
-      .catch(() => {})
-      .then(async () => {
-        await mkdir(directory, { recursive: true });
-        const temp = `${file}.${crypto.randomUUID()}.tmp`;
-        await writeFile(temp, JSON.stringify(data, null, 2) + "\n");
-        await rename(temp, file);
-      });
-    queue = operation;
-    await operation;
-    return Response.json({ saved: true });
-  } catch {
+    const saved = await writeMapStorage(data, request.headers.get("if-match"), projectId);
     return Response.json(
-      { error: "Could not save the local map file." },
-      { status: 500 },
+      { saved: true, updatedAt: saved.updatedAt },
+      { headers: { ETag: saved.revision, "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return Response.json(
+      {
+        error:
+          error instanceof MapConflictError ||
+          error instanceof StorageSetupError
+            ? error.message
+            : "Could not save the project map.",
+      },
+      { status: error instanceof MapConflictError ? 409 : 503 },
     );
   }
 }

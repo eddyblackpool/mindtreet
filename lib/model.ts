@@ -1,11 +1,23 @@
-export type Task = {
+export type NodeAttachment = {
+  id: string;
+  name: string;
+  type: string;
+  size: number;
+};
+export type NodeContent = {
+  description?: string;
+  attachments?: NodeAttachment[];
+};
+export type Task = NodeContent & {
   id: string;
   title: string;
   done: boolean;
+  collapsed?: boolean;
+  side?: "left" | "right";
   children?: Task[];
   position?: { x: number; y: number };
 };
-export type Branch = {
+export type Branch = NodeContent & {
   id: string;
   title: string;
   color: string;
@@ -22,7 +34,7 @@ export type Note = {
   text: string;
   position: { x: number; y: number };
 };
-export type MindMap = {
+export type MindMap = NodeContent & {
   title: string;
   workspaceName?: string;
   branches: Branch[];
@@ -53,11 +65,21 @@ export function validMap(value: unknown): value is MindMap {
     Number.isFinite(v.x) &&
     typeof v.y === "number" &&
     Number.isFinite(v.y);
+  const content = (v: Record<string, unknown>) =>
+    (v.description === undefined || (typeof v.description === "string" && v.description.length <= 50_000)) &&
+    (v.attachments === undefined || (Array.isArray(v.attachments) && v.attachments.length <= 20 &&
+      v.attachments.every((a) => obj(a) && typeof a.id === "string" &&
+        /^[0-9a-f-]{36}$/.test(a.id) && str(a.name) && typeof a.type === "string" &&
+        a.type.length <= 200 && typeof a.size === "number" && Number.isInteger(a.size) &&
+        a.size > 0 && a.size <= 3_000_000)));
   const task = (v: unknown, depth = 0): boolean =>
     obj(v) &&
+    content(v) &&
     str(v.id) &&
     str(v.title) &&
     typeof v.done === "boolean" &&
+    (v.collapsed === undefined || typeof v.collapsed === "boolean") &&
+    (v.side === undefined || v.side === "left" || v.side === "right") &&
     (v.position === undefined || pos(v.position)) &&
     (v.children === undefined ||
       (depth < 3 &&
@@ -66,6 +88,7 @@ export function validMap(value: unknown): value is MindMap {
         v.children.every((t) => task(t, depth + 1))));
   return (
     obj(value) &&
+    content(value) &&
     str(value.title) &&
     (value.workspaceName === undefined || str(value.workspaceName)) &&
     pos(value.rootPosition) &&
@@ -74,6 +97,7 @@ export function validMap(value: unknown): value is MindMap {
     value.branches.every(
       (b) =>
         obj(b) &&
+        content(b) &&
         str(b.id) &&
         str(b.title) &&
         typeof b.color === "string" &&
@@ -103,4 +127,18 @@ export function setBranchDetached(map: MindMap, id: string, detached: boolean) {
 }
 export function attachedBranches(map: MindMap) {
   return map.branches.filter((b) => !b.archived && !b.detached);
+}
+
+export function findTask(tasks: Task[], id: string | undefined): Task | undefined {
+  for (const task of tasks) {
+    if (task.id === id) return task;
+    const child = findTask(task.children ?? [], id);
+    if (child) return child;
+  }
+}
+export function removeTask(tasks: Task[], id: string): Task[] {
+  return tasks.filter((task) => task.id !== id).map((task) => ({
+    ...task,
+    ...(task.children ? { children: removeTask(task.children, id) } : {}),
+  }));
 }

@@ -101,3 +101,41 @@ test("storage and network failures are reported instead of claiming a successful
     /Could not save/,
   );
 });
+
+test("shared mode uses the server copy, sends its revision, and rejects stale overwrites", async () => {
+  const memory = storage();
+  memory.setItem(
+    MAP_STORAGE_KEY,
+    JSON.stringify({ ...fixture(), title: "Outdated browser copy" }),
+  );
+  const loaded = await loadMap({
+    storage: memory,
+    fetcher: async () =>
+      Response.json(fixture(), {
+        headers: { "X-Mind-Tree-Storage": "shared", ETag: "revision-1" },
+      }),
+  });
+  assert.equal(loaded.mode, "shared");
+  assert.equal(loaded.map.title, "Avora 8");
+  assert.equal(loaded.revision, "revision-1");
+  const saved = await saveMap(loaded.map, "shared", {
+    revision: loaded.revision,
+    fetcher: async (_url, options) => {
+      assert.equal(new Headers(options?.headers).get("If-Match"), "revision-1");
+      return Response.json(
+        { saved: true },
+        { headers: { ETag: "revision-2" } },
+      );
+    },
+  });
+  assert.equal(saved.revision, "revision-2");
+  await assert.rejects(
+    () =>
+      saveMap(loaded.map, "shared", {
+        revision: "outdated",
+        fetcher: async () =>
+          Response.json({ error: "conflict" }, { status: 409 }),
+      }),
+    /newer version/,
+  );
+});

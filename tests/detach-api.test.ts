@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setBranchDetached, type MindMap } from "../lib/model";
+import { createSession, SESSION_COOKIE } from "../lib/access";
 
 test("local API saves detached state, reloads it, and restores nested tasks on disk", async () => {
   const originalCwd = process.cwd();
@@ -48,18 +49,22 @@ test("local API saves detached state, reloads it, and restores nested tasks on d
     process.chdir(directory);
     // Import after switching to an isolated directory: never touch the user's map.
     const { GET, PUT } = await import("../app/api/map/route");
+    let cookie = `${SESSION_COOKIE}=${createSession("editor")}`;
+    const read = () => GET(new Request("http://localhost/api/map", {
+      headers: { Cookie: cookie },
+    }));
     const save = (map: unknown) =>
       PUT(
         new Request("http://localhost/api/map", {
           method: "PUT",
           body: JSON.stringify(map),
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Cookie: cookie },
         }),
       );
-    const map: MindMap = await (await GET()).json();
+    const map: MindMap = await (await read()).json();
     setBranchDetached(map, "project", true);
     assert.equal((await save(map)).status, 200);
-    const reloaded: MindMap = await (await GET()).json();
+    const reloaded: MindMap = await (await read()).json();
     assert.equal(reloaded.branches[0].detached, true);
     assert.deepEqual(JSON.parse(await readFile(file, "utf8")), reloaded);
     assert.deepEqual(reloaded.branches[0].tasks, fixture.branches[0].tasks);
@@ -68,10 +73,10 @@ test("local API saves detached state, reloads it, and restores nested tasks on d
     };
     invalid.branches[0].detached = "invalid";
     assert.equal((await save(invalid)).status, 400);
-    assert.deepEqual(await (await GET()).json(), reloaded);
+    assert.deepEqual(await (await read()).json(), reloaded);
     setBranchDetached(reloaded, "project", false);
     assert.equal((await save(reloaded)).status, 200);
-    const restored = await (await GET()).json();
+    const restored = await (await read()).json();
     assert.equal(restored.branches[0].detached, false);
     assert.deepEqual(
       restored.branches[0].position,
@@ -79,13 +84,14 @@ test("local API saves detached state, reloads it, and restores nested tasks on d
     );
     assert.deepEqual(restored.branches[0].tasks, fixture.branches[0].tasks);
     process.env.VERCEL = "1";
+    cookie = "";
     const hosted = await GET();
-    assert.equal(hosted.headers.get("X-Mind-Tree-Storage"), "browser");
+    assert.equal(hosted.status, 401);
     const before = await readFile(file, "utf8");
     assert.equal(
       (await save({ ...restored, title: "Do not write to Vercel filesystem" }))
         .status,
-      405,
+      403,
     );
     assert.equal(await readFile(file, "utf8"), before);
   } finally {
