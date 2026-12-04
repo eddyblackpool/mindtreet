@@ -1,7 +1,7 @@
 import { readMapStorage, validProjectId } from "@/lib/map-storage";
 import { createProjectShare, requestRole } from "@/lib/access";
 export async function GET(request: Request) {
-  if (requestRole(request) !== "editor")
+  if ((await requestRole(request)) !== "editor")
     return Response.json({ error: "Editor access required." }, { status: 403 });
   const project = new URL(request.url).searchParams.get("project") ?? "default";
   if (!validProjectId(project)) return Response.json({ error: "Invalid project." }, { status: 400 });

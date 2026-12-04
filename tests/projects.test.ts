@@ -1,10 +1,11 @@
+import { createSession } from "./auth-fixture";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, unlink } from "node:fs/promises";
 import { GET as list, POST as create } from "../app/api/projects/route";
 import { GET as read, PUT as write } from "../app/api/map/route";
 import { GET as progress } from "../app/api/progress/route";
-import { createSession, SESSION_COOKIE } from "../lib/access";
+import { SESSION_COOKIE } from "../lib/access";
 import { loadMap, saveMap } from "../lib/map-persistence";
 
 test("projects create, list, reload and save independently without changing the existing map", async () => {

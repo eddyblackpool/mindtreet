@@ -4210,3 +4210,7 @@ a {
 .sign-out-button:hover { background: #8881; }
 .sign-out-button:disabled { opacity: .6; cursor: wait; }
 
+
+.access-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 18px 0 10px; }
+.access-actions button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.access-actions button:disabled { opacity: .6; cursor: wait; }

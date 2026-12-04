@@ -1,8 +1,9 @@
+import { createSession } from "./auth-fixture";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, unlink } from "node:fs/promises";
 import { POST, GET } from "../app/api/attachments/route";
-import { createSession, SESSION_COOKIE } from "../lib/access";
+import { SESSION_COOKIE } from "../lib/access";
 import { validMap, type MindMap } from "../lib/model";
 import { progressSnapshot } from "../lib/progress";
 

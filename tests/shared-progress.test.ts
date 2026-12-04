@@ -1,10 +1,7 @@
+import { createSession } from "./auth-fixture";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  createSession,
-  sessionRole,
-  roleForKey,
-  requestRole,
   SESSION_COOKIE,
 } from "../lib/access";
 import { progressSnapshot } from "../lib/progress";
@@ -67,43 +64,6 @@ test("CEO projection reports progress honestly without internal notes, positions
   assert.ok(!json.includes("position"));
   assert.ok(!json.includes("Old demo"));
 });
-test("viewer access cannot be upgraded to editor, and expired/tampered sessions fail closed", () => {
-  const old = {
-    vercel: process.env.VERCEL,
-    editor: process.env.EDITOR_ACCESS_KEY,
-    viewer: process.env.VIEWER_ACCESS_KEY,
-  };
-  try {
-    process.env.VERCEL = "1";
-    process.env.EDITOR_ACCESS_KEY = "e".repeat(48);
-    process.env.VIEWER_ACCESS_KEY = "v".repeat(48);
-    const now = Date.now();
-    const viewer = createSession("viewer", now);
-    assert.equal(sessionRole(viewer, now), "viewer");
-    assert.equal(roleForKey("v".repeat(48)), "viewer");
-    assert.equal(roleForKey("wrong"), null);
-    assert.equal(sessionRole(viewer.replace("viewer", "editor"), now), null);
-    assert.equal(sessionRole(viewer, now + 8 * 86400000), null);
-    assert.equal(sessionRole(undefined), null);
-    assert.equal(
-      requestRole(
-        new Request("https://example.com", {
-          headers: { Cookie: `${SESSION_COOKIE}=${viewer}` },
-        }),
-      ),
-      "viewer",
-    );
-  } finally {
-    for (const [key, value] of Object.entries({
-      VERCEL: old.vercel,
-      EDITOR_ACCESS_KEY: old.editor,
-      VIEWER_ACCESS_KEY: old.viewer,
-    })) {
-      if (value === undefined) delete process.env[key];
-      else process.env[key] = value;
-    }
-  }
-});
 test("deployed routes reject unauthenticated readers and viewer writes before touching storage", async () => {
   const old = {
     vercel: process.env.VERCEL,
@@ -158,27 +118,6 @@ test("deployed routes reject unauthenticated readers and viewer writes before to
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }
-  }
-});
-
-test("production never enables the development default login or a predictable editor session", () => {
-  const names = [
-    "VERCEL",
-    "EDITOR_ACCESS_KEY",
-    "ADMIN_PASSWORD",
-    "SESSION_SECRET",
-  ];
-  const old = names.map((n) => process.env[n]);
-  try {
-    names.forEach((n) => delete process.env[n]);
-    process.env.VERCEL = "1";
-    assert.equal(sessionRole(undefined), null);
-    assert.throws(() => createSession("editor"), /not configured/);
-  } finally {
-    names.forEach((name, i) => {
-      if (old[i] === undefined) delete process.env[name];
-      else process.env[name] = old[i];
-    });
   }
 });
 

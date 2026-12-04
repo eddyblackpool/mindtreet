@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import {
-  sessionRole,
-  SESSION_COOKIE,
+  requestRole,
   sharedProject,
   PROJECT_VIEW_COOKIE,
 } from "@/lib/access";
@@ -14,7 +13,7 @@ export default async function Progress({
 }) {
   const project = (await searchParams).project ?? "default";
   const jar = await cookies();
-  const role = sessionRole(jar.get(SESSION_COOKIE)?.value);
+  const role = await requestRole();
   const shared = sharedProject(jar.get(PROJECT_VIEW_COOKIE)?.value);
   if (role !== "editor" && shared !== project) return <AccessGate />;
   return <ProgressView project={project} showMap={shared === project} />;

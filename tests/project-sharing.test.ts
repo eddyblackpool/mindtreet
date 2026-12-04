@@ -1,7 +1,8 @@
+import { createSession } from "./auth-fixture";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { writeFile, mkdir, unlink } from "node:fs/promises";
-import { createProjectShare, sharedProject, PROJECT_VIEW_COOKIE, createSession, SESSION_COOKIE } from "../lib/access";
+import { createProjectShare, sharedProject, PROJECT_VIEW_COOKIE, SESSION_COOKIE } from "../lib/access";
 import { GET as shareLink } from "../app/api/share-link/route";
 import { GET as openLink } from "../app/share/route";
 import { GET as sharedRead } from "../app/api/shared-map/route";

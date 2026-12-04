@@ -3,7 +3,7 @@ import { listProjects, writeMapStorage } from "@/lib/map-storage";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
-  if (requestRole(request) !== "editor") return Response.json({ error: "Editor access required." }, { status: 403 });
+  if ((await requestRole(request)) !== "editor") return Response.json({ error: "Editor access required." }, { status: 403 });
   try {
     return Response.json(await listProjects(), { headers: { "Cache-Control": "private, no-store" } });
   } catch {
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   }
 }
 export async function POST(request: Request) {
-  if (requestRole(request) !== "editor") return Response.json({ error: "Editor access required." }, { status: 403 });
+  if ((await requestRole(request)) !== "editor") return Response.json({ error: "Editor access required." }, { status: 403 });
   if (!sameOrigin(request)) return Response.json({ error: "Invalid request origin." }, { status: 403 });
   try {
     const { title } = await request.json();
