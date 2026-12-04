@@ -2954,7 +2954,7 @@ a {
 }
 
 /* Compact task rows share the map's project data and detail dialogs. */
-.task-list-view { height: 100%; overflow-y: auto; background: #fff; }
+.task-list-view { width: min(100%, 1040px); margin-inline: auto; height: 100%; overflow-y: auto; background: #fff; }
 .task-list-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px 32px 26px; }
 .task-list-eyebrow { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
 .task-list-header h1 { margin: 10px 0 8px; font-size: 24px; letter-spacing: -.7px; }
@@ -3019,8 +3019,6 @@ a {
 
 /* Keep move controls in one gutter while the task hierarchy indents separately. */
 .editable-task-list {
-  width: min(100%, 1040px);
-  margin-inline: auto;
   --issue-gutter: 12px;
   --issue-controls-width: 17px;
   --issue-content-left: calc(var(--issue-gutter) + var(--issue-controls-width) + 12px);
