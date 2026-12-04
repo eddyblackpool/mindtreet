@@ -10,7 +10,7 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET(request?: Request) {
-  if (requestRole(request) !== "editor")
+  if ((await requestRole(request)) !== "editor")
     return Response.json({ error: "Editor access required." }, { status: 401 });
   const projectId = request ? new URL(request.url).searchParams.get("project") ?? "default" : "default";
   if (!validProjectId(projectId)) return Response.json({ error: "Invalid project." }, { status: 400 });
@@ -36,7 +36,7 @@ export async function GET(request?: Request) {
   }
 }
 export async function PUT(request: Request) {
-  if (requestRole(request) !== "editor")
+  if ((await requestRole(request)) !== "editor")
     return Response.json({ error: "Editor access required." }, { status: 403 });
   if (!sameOrigin(request))
     return Response.json({ error: "Invalid request origin." }, { status: 403 });

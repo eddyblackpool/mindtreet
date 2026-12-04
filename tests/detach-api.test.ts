@@ -1,10 +1,11 @@
+import { createSession } from "./auth-fixture";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setBranchDetached, type MindMap } from "../lib/model";
-import { createSession, SESSION_COOKIE } from "../lib/access";
+import { SESSION_COOKIE } from "../lib/access";
 
 test("local API saves detached state, reloads it, and restores nested tasks on disk", async () => {
   const originalCwd = process.cwd();

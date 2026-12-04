@@ -19,7 +19,7 @@ const imageTypes = new Set([
 ]);
 
 export async function POST(request: Request) {
-  if (requestRole(request) !== "editor")
+  if ((await requestRole(request)) !== "editor")
     return Response.json({ error: "Editor access required." }, { status: 403 });
   if (!sameOrigin(request))
     return Response.json({ error: "Invalid request origin." }, { status: 403 });
@@ -75,7 +75,7 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
-  const editor = requestRole(request) === "editor";
+  const editor = (await requestRole(request)) === "editor";
   const project = requestSharedProject(request);
   if (!editor && !project)
     return Response.json(

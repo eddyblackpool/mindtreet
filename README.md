@@ -11,9 +11,17 @@ npm run dev
 
 Open http://localhost:3000.
 
-Sign in with username **`admin`** and password **`1234`**. Login is required locally and when deployed, including for map API access. Sessions last seven days.
+Sign in with your **Neon Auth email and password**. Public account registration is disabled in both the app and Neon Auth. **Forgot password?** requests an email code for resetting your password. Sign out is available in the header’s More options menu and shared views.
 
-Optional server environment variables `ADMIN_USERNAME` and `ADMIN_PASSWORD` override these credentials. `SESSION_SECRET` sets a separate signing secret when `EDITOR_ACCESS_KEY` is absent; otherwise sessions are signed using the admin password. Existing editor and viewer access links continue to work.
+User accounts, password hashes, and sessions live in Neon’s managed `neon_auth` schema. Environment variables no longer contain application login usernames or passwords. The server still needs `DATABASE_URL`, `NEON_AUTH_BASE_URL`, and `NEON_AUTH_COOKIE_SECRET` (a random secret of at least 32 characters used by the SDK). `SESSION_SECRET` signs project share links; it is not a user password.
+
+Only verified accounts listed in `mind_tree_members` can access the workspace. New users must be provisioned by the workspace owner. Set up an owner membership after enabling Auth on the same Neon branch as the project database:
+
+```sh
+npm run auth:setup -- owner@example.com
+```
+
+Configure Neon Auth email/password with **email verification required**, **OTP verification**, verification email on sign-up/sign-in, **new sign-ups disabled**, and session revocation on password reset. Allow localhost for development and add the production origin to trusted domains. Account creation and password reset require the account owner to receive their email code.
 
 ```sh
 npm test
@@ -59,12 +67,13 @@ Configure these server-only environment variables before deployment:
 
 - `DATABASE_URL`: the Neon Postgres connection string (server only; never prefix with `NEXT_PUBLIC_`).
 - `BLOB_READ_WRITE_TOKEN`: a private Blob store for file attachments and legacy map migration.
-- `EDITOR_ACCESS_KEY`: a random access key of at least 32 characters.
-- `VIEWER_ACCESS_KEY`: a different random access key of at least 32 characters.
+- `NEON_AUTH_BASE_URL`: the managed Auth URL for the database branch.
+- `NEON_AUTH_COOKIE_SECRET`: a random secret of at least 32 characters for SDK cookies.
+- `SESSION_SECRET`: a random secret of at least 32 characters for project share links.
 
 Deploy with `npx vercel --prod` under the chosen team. The bundled map provides the initial plan until the first shared save. Private Blob reads bypass cached copies so saved changes appear in the progress view. Conditional writes reject stale revisions rather than overwriting newer work.
 
-Open `/edit?key=<EDITOR_ACCESS_KEY>` for your editor session. The header’s **Share progress** button copies `/share?key=<VIEWER_ACCESS_KEY>` for the CEO. Share the viewer link only. Signed, HttpOnly sessions expire after seven days; opening the appropriate link creates another session. Rotating an access key revokes links and sessions for that role.
+Open `/` to sign in through Neon Auth. Legacy `/edit?key=...` links now lead to sign-in, and the old username/password session API no longer grants access. The header’s **Share** button creates a project-specific read-only link. Shared viewers cannot edit or browse other projects. These links remain separate from owner login and are cleared when signing out.
 
 The CEO’s `/progress` view refreshes every 30 seconds and on focus. It shows completed/remaining active tasks, section progress, parked/future scope and the last saved update. It does not expose internal notes, canvas positions or archived demo data, and cannot edit the project. Updates reflect the checklist you save; they do not automatically infer completion from source code.
 
