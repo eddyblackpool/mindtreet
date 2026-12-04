@@ -1,5 +1,4 @@
 "use client";
-import { SignOut } from "./sign-out";
 
 import { AddedTime } from "@/components/added-time";
 import { useEffect, useState } from "react";
@@ -86,7 +85,6 @@ export default function SharedProjectView({ project }: { project: string }) {
           <Eye size={16} />
           View only
         </span>
-        <SignOut />
       </header>
       <main className="shared-project-canvas">
         {error ? (

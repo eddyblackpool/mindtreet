@@ -176,7 +176,7 @@ export default function ProgressView({
           <Eye size={15} />
           View only
         </span>
-        <SignOut />
+        {!showMap && <SignOut />}
       </header>
       <main className="progress-main">
         <div className="progress-page-heading">
