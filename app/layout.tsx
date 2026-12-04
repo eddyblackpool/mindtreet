@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
   description: "Your goals, connected. A calm space to map ideas, track tasks, and make progress.",
 };
-// layout
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
