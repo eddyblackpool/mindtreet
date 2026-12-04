@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Archive, Box, Inbox, MoreHorizontal, Settings, Tag } from "lucide-react";
+import { SignOut } from "./sign-out";
 
 type Destination = "Spaces" | "Inbox" | "Tags" | "Archive" | "Settings";
 
-export function HeaderMenu({ onSelect, remaining }: {
+export function HeaderMenu({ onSelect, remaining, hasUnsavedChanges }: {
   onSelect: (destination: Destination) => void;
   remaining: number;
+  hasUnsavedChanges: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
@@ -39,6 +41,7 @@ export function HeaderMenu({ onSelect, remaining }: {
         onClick={() => { onSelect(destination); setOpen(false); trigger.current?.focus(); }}>
         <Icon size={17} /><span>{label}</span>{destination === "Inbox" && <small>{remaining}</small>}
       </button>)}
+      <SignOut hasUnsavedChanges={hasUnsavedChanges} />
     </div>}
   </div>;
 }

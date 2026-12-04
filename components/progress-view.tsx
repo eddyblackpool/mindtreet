@@ -1,4 +1,5 @@
 "use client";
+import { SignOut } from "./sign-out";
 import { useCallback, useEffect, useState } from "react";
 import {
   Sprout,
@@ -175,6 +176,7 @@ export default function ProgressView({
           <Eye size={15} />
           View only
         </span>
+        <SignOut />
       </header>
       <main className="progress-main">
         <div className="progress-page-heading">

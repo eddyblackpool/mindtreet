@@ -4194,3 +4194,19 @@ a {
 .issue-tag { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: #eeebf7; color: #62517d; overflow-wrap: anywhere; }
 .editable-task-list .issue-status-select { display: block; flex-shrink: 0; width: 105px; border: 1px solid var(--line); border-radius: 5px; padding: 4px; background: white; }
 @media (max-width: 700px) { .issue-tags { max-width: 100px; } }
+.sign-out-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sign-out-button:hover { background: #8881; }
+.sign-out-button:disabled { opacity: .6; cursor: wait; }
+

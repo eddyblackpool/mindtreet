@@ -767,7 +767,7 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
         <HeaderMenu onSelect={(destination) => {
           if (destination === "Settings") setDialog({ type: "settings" });
           else { setView(destination); setSearch(""); }
-        }} remaining={incomplete.length} />
+        }} remaining={incomplete.length} hasUnsavedChanges={status !== "saved"} />
       </header>
       <main className="main-content">
         {view === "Mind Map" && (
