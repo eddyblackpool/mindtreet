@@ -23,7 +23,7 @@ export function ShareProject({ project, title, close, saved }: { project: string
       <button autoFocus className="modal-close icon-button" title="Close" onClick={close}><X size={20} /></button>
       <div className="modal-symbol"><Link2 size={24} /></div>
       <h2 id="share-project-title">Share {title}</h2>
-      <p className="modal-description">Anyone with this link can view this project as a map or list, including its nodes and descriptions. They cannot edit or access other projects. Links expire after 30 days.</p>
+      <p className="modal-description">Anyone with this link can view this project as a read-only list, including its tasks and descriptions. They cannot edit or access other projects. Links expire after 30 days.</p>
       {!saved && <p className="form-error">Wait for this project to finish saving before generating a link.</p>}
       {link && <label>Read-only project link<input aria-label="Read-only project link" readOnly value={link} onFocus={(event) => event.target.select()} /></label>}
       <p role="status">{message}</p>

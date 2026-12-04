@@ -1,109 +1,12 @@
 "use client";
 
 import { AddedTime } from "@/components/added-time";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  ReactFlow,
-  PanOnScrollMode,
-  Background,
-  Controls,
-  type Node,
-  type NodeProps,
-} from "@xyflow/react";
-import { Check, ChevronDown, ChevronRight, Eye, Leaf, List, Network, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Eye, Leaf, X } from "lucide-react";
 import { SharedTaskList } from "@/components/shared-task-list";
 import { CompletedChildren } from "@/components/completed-children";
-import { TreeHandles } from "@/components/tree-handles";
-import { createSharedMapLayout, type LayoutData } from "@/lib/map-layout";
-import {
-  type MindMap,
-  type NodeContent,
-  type Task,
-  countTasks,
-  percent,
-  findTask,
-  taskStatus,
-  taskStatuses,
-} from "@/lib/model";
-import "@xyflow/react/dist/style.css";
-type ViewData = LayoutData & {
-  toggle: (branch: string, task?: string) => void;
-};
-function ViewNode({ data, type }: NodeProps<Node<ViewData>>) {
-  const branch = data.branch;
-  const stats = data.task ? countTasks([data.task]) : null;
-  const done = !!stats && stats.total > 0 && stats.done === stats.total;
-  if (type === "root")
-    return (
-      <div className="root-node">
-        <TreeHandles color="#a480e9" />
-        <Leaf size={36} />
-        <div>
-          <h1>{data.map!.title}</h1>
-          <p>Project overview</p>
-        </div>
-        </div>
-    );
-  return (
-    <div
-      className={type === "branch" ? "category" : "task-row"}
-      style={
-        {
-          "--branch-color": branch!.color,
-          borderColor: branch!.color,
-        } as React.CSSProperties
-      }
-    >
-      <TreeHandles color={branch!.color} />
-      {type === "branch" ? (
-        <div className="category-info">
-          <strong>{branch!.title}</strong>
-          <span>
-            {percent(
-              countTasks(branch!.tasks).done,
-              countTasks(branch!.tasks).total,
-            )}
-            % complete
-          </span>
-        </div>
-      ) : (
-        <>
-          <span className={`shared-task-status ${done ? "done" : ""}`}
-            role="img" aria-label={taskStatuses[taskStatus(data.task!)]}>
-            {done && <Check size={15} strokeWidth={3} />}
-          </span>
-          <span className="shared-task-title">{data.task!.title}</span>
-          <span className={`issue-state ${done ? "complete" : ""}`}>{taskStatuses[taskStatus(data.task!)]}</span>
-          {!!data.task!.children?.length && (
-            <span className={`shared-child-count ${done ? "done" : ""}`}>
-              {data.task!.children.length} {data.task!.children.length === 1 ? "child" : "children"}
-            </span>
-          )}
-        </>
-      )}
-      {type === "branch" && (
-        <button
-          className="icon-button collapse nodrag nopan"
-          aria-label={`${branch!.collapsed ? "Expand" : "Collapse"} children of ${branch!.title}`}
-          aria-expanded={!branch!.collapsed}
-          onClick={(event) => {
-            event.stopPropagation();
-            data.toggle(branch!.id);
-          }}
-        >
-          <ChevronDown
-            size={18}
-            style={{
-              transform: branch!.collapsed ? "rotate(-90deg)" : undefined,
-            }}
-          />
-        </button>
-      )}
-    </div>
-  );
-}
-const nodeTypes = { root: ViewNode, branch: ViewNode, task: ViewNode };
-export default function SharedProjectView({ project, view = "map" }: { project: string; view?: "map" | "list" }) {
+import { type MindMap, type NodeContent, type Task } from "@/lib/model";
+export default function SharedProjectView({ project }: { project: string }) {
   const [map, setMap] = useState<MindMap | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<
@@ -173,39 +76,11 @@ export default function SharedProjectView({ project, view = "map" }: { project: 
       opener?.focus();
     };
   }, [selected]);
-  const toggle = useCallback((branchId: string, taskId?: string) => {
-    setMap((current) => {
-      if (!current) return current;
-      const next = structuredClone(current);
-      const branch = next.branches.find((item) => item.id === branchId);
-      const target = taskId ? findTask(branch?.tasks ?? [], taskId) : branch;
-      if (target) target.collapsed = !target.collapsed;
-      return next;
-    });
-  }, []);
-  const layout = useMemo(() => {
-    const layout = map ? createSharedMapLayout(map) : { nodes: [], edges: [] };
-    return {
-      ...layout,
-      nodes: layout.nodes.map((node) => ({
-        ...node,
-        data: { ...node.data, toggle },
-      })),
-    };
-  }, [map, toggle]);
   return (
     <div className="shared-project-shell">
       <header className="shared-project-header">
         <Leaf size={24} />
         <strong>{map?.title ?? "Shared project"}</strong>
-        <nav className="shared-view-nav" aria-label="Shared project views">
-          {(["map", "list"] as const).map((option) => <a
-            key={option}
-            href={`/view?project=${encodeURIComponent(project)}&view=${option}`}
-            className={`top-nav-item project-view-tab ${view === option ? "active" : ""}`}
-            aria-current={view === option ? "page" : undefined}
-          >{option === "map" ? <Network size={16} /> : <List size={16} />}<span>{option === "map" ? "Map" : "List"}</span></a>)}
-        </nav>
         <span>
           <Eye size={16} />
           View only
@@ -218,38 +93,8 @@ export default function SharedProjectView({ project, view = "map" }: { project: 
           </p>
         ) : !map ? (
           <p className="shared-map-message">Loading project…</p>
-        ) : view === "list" ? (
-          <SharedTaskList map={map} open={setSelected} />
         ) : (
-          <ReactFlow
-            nodes={layout.nodes}
-            edges={layout.edges}
-            nodeTypes={nodeTypes}
-            fitView
-            fitViewOptions={{ padding: 0.18 }}
-            panOnScroll
-            panOnScrollMode={PanOnScrollMode.Free}
-            panOnScrollSpeed={1}
-            zoomOnScroll={false}
-            zoomOnPinch
-            nodesDraggable={false}
-            nodesConnectable={false}
-            edgesReconnectable={false}
-            elementsSelectable={false}
-            deleteKeyCode={null}
-            minZoom={0.15}
-            maxZoom={1.6}
-            proOptions={{ hideAttribution: true }}
-            onNodeClick={(event, node) => {
-              if (!(event.target as Element).closest("button"))
-                setSelected(
-                  node.data.task ?? node.data.branch ?? node.data.map ?? null,
-                );
-            }}
-          >
-            <Background gap={22} />
-            <Controls showInteractive={false} />
-          </ReactFlow>
+          <SharedTaskList map={map} open={setSelected} />
         )}
       </main>
       {selected && (

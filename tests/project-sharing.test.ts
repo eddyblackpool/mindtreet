@@ -36,6 +36,10 @@ test("generated share grants only one project and rejects edits, project browsin
     const redirect = await openLink(request(path));
     assert.equal(redirect.status, 303);
     assert.equal(redirect.headers.get("location"), `/view?project=${id}`);
+    for (const view of ["map", "list", "progress"]) {
+      const alternate = await openLink(request(`${path}&view=${view}`));
+      assert.equal(alternate.headers.get("location"), `/view?project=${id}`);
+    }
     assert.ok(redirect.headers.get("set-cookie")?.includes(PROJECT_VIEW_COOKIE));
     const data = await sharedRead(request(`/api/shared-map?project=${id}`, token));
     assert.equal(data.status, 200);

@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   return new Response(null, {
     status: 303,
     headers: {
-      Location: `${url.searchParams.get("view") === "progress" ? "/progress" : "/view"}?project=${encodeURIComponent(project)}`,
+      Location: `/view?project=${encodeURIComponent(project)}`,
       "Set-Cookie": `${PROJECT_VIEW_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${30 * 86400}${process.env.VERCEL ? "; Secure" : ""}`,
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer",
