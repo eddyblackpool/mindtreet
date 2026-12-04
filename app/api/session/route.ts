@@ -14,7 +14,7 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     return Response.json(
-      { redirect: role === "editor" ? "/" : "/progress" },
+      { redirect: role === "editor" ? "/list" : "/progress" },
       {
         headers: {
           "Set-Cookie": sessionCookie(role),

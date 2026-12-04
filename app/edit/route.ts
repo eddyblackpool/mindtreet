@@ -7,7 +7,7 @@ export async function GET(request: Request) {
   return new Response(null, {
     status: 303,
     headers: {
-      Location: "/",
+      Location: "/list",
       "Set-Cookie": sessionCookie("editor"),
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer",

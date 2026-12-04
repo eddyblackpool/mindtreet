@@ -27,7 +27,7 @@ test("admin login requires valid credentials and issues a signed editor session"
     assert.equal((await login({ username: "admin", password: "1234" }, "http://foreign.example")).status, 403);
     const response = await login({ username: "admin", password: "1234" });
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { redirect: "/" });
+    assert.deepEqual(await response.json(), { redirect: "/list" });
     const cookie = response.headers.get("set-cookie")!;
     assert.ok(cookie.includes("HttpOnly"));
     assert.ok(cookie.includes("SameSite=Lax"));
