@@ -24,11 +24,11 @@ npm start
 
 ## Your data
 
-The database is **`data/mind-tree.json`**. The Next.js API reads and writes this file on your computer. Changes save automatically, with serialized, atomic writes. The server requires a writable local filesystem. No cloud database, account, or API keys are needed.
+When `DATABASE_URL` is configured, projects save automatically to **Neon PostgreSQL** in the `mind_tree_projects` table. Each project stores its full map as JSONB, including tasks, notes, positions, archive state, and collapse choices. Revision checks reject stale saves across browser tabs. Database failures are reported rather than falling back to a different copy. Without `DATABASE_URL`, local development uses `data/mind-tree.json` and `data/projects/<id>.json`.
 
 The bundled map contains the Avora 8 roadmap; the original six demo branches are retained in Archive. Progress is calculated from the actual tasks; projects with smaller steps count those steps toward the total.
 
-Export and import JSON backups using the bottom toolbar’s **More** menu. Import replaces the current map; undo can restore it during the current session. Keep a backup before replacing the map file manually. This is a single-user local app; simultaneous browser tabs use the last saved map.
+Export and import JSON backups using the bottom toolbar’s **More** menu. Import replaces the current map; undo can restore it during the current session. Keep a backup before replacing the map file manually. Stale browser tabs must reload before saving over a newer version.
 
 ## Using the map
 
@@ -43,7 +43,7 @@ Export and import JSON backups using the bottom toolbar’s **More** menu. Impor
 - Change the map title in Settings.
 - Use Command/Ctrl K to search, Command/Ctrl Z to undo, and Command/Ctrl Shift Z to redo. V selects, H pans, and ? opens help.
 
-Undo history lasts for the current session; the map itself is saved on disk. The Spaces screen opens the current map. Multiple independent maps and account sync are not implemented.
+Undo history lasts for the current session. Projects save independently. Configuring the same database for local and deployed environments shares their saved projects.
 
 ## Detach and restore branches
 
@@ -53,11 +53,12 @@ Detached branches retain their tasks, smaller steps, completion state, color, an
 
 ## Shared Vercel deployment
 
-The deployed app stores one shared JSON document in a **private Vercel Blob store**. It is still JSON storage, without a SQL database. Local development continues using `data/mind-tree.json`.
+The deployed app uses **Neon PostgreSQL** when `DATABASE_URL` is set. Existing deployments without it keep using private Vercel Blob storage. File attachments continue using Blob on Vercel and local disk during development.
 
 Configure these server-only environment variables before deployment:
 
-- `BLOB_READ_WRITE_TOKEN`: a private Blob store connected to the Vercel project.
+- `DATABASE_URL`: the Neon Postgres connection string (server only; never prefix with `NEXT_PUBLIC_`).
+- `BLOB_READ_WRITE_TOKEN`: a private Blob store for file attachments and legacy map migration.
 - `EDITOR_ACCESS_KEY`: a random access key of at least 32 characters.
 - `VIEWER_ACCESS_KEY`: a different random access key of at least 32 characters.
 
@@ -67,4 +68,20 @@ Open `/edit?key=<EDITOR_ACCESS_KEY>` for your editor session. The header’s **S
 
 The CEO’s `/progress` view refreshes every 30 seconds and on focus. It shows completed/remaining active tasks, section progress, parked/future scope and the last saved update. It does not expose internal notes, canvas positions or archived demo data, and cannot edit the project. Updates reflect the checklist you save; they do not automatically infer completion from source code.
 
-Hosted APIs fail closed when access or shared storage is missing. No cloud database, account system, production migration or provider AI keys are needed. Blob hosting/storage usage is managed by the selected Vercel team.
+Hosted APIs fail closed when access or configured storage is unavailable. Database and Blob usage are managed by their respective providers.
+
+## Neon setup and migration
+
+Neon project: https://console.neon.tech/app/projects/plain-rain-97244882/
+
+The Neon CLI writes `DATABASE_URL` into ignored `.env.local`. Keep credentials out of source control. Set the same variable in the Vercel deployment environment and redeploy to activate Postgres there. Restart local development after changing environment variables.
+
+```sh
+npm run db:migrate
+# Optional: also import the previous deployed Blob data
+npm run db:migrate -- --source=blob --preserve-conflicts
+```
+
+Migration creates the table, backs up each source project under ignored `data/backups/`, imports its full JSON, and reads it back to verify it. It never deletes or overwrites source data. Identical projects are skipped on rerun. Different projects with the same ID cause an error unless `--preserve-conflicts` is supplied; that option imports a separate copy with a stable ID. Blob migration reads `BLOB_READ_WRITE_TOKEN` from the environment or `.vercel/production.env`. The default migration source is local files. Run migration before starting the app against an empty database.
+
+Binary attachment files are retained in their existing storage and are not copied into PostgreSQL.

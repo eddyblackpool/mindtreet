@@ -1810,7 +1810,7 @@ function MapDialog({
                 <div>
                   <strong>
                     {storageMode === "shared"
-                      ? "Shared JSON storage"
+                      ? "Shared project storage"
                       : storageMode === "browser"
                         ? "Browser JSON storage"
                         : "Local JSON storage"}
