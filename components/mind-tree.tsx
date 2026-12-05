@@ -137,7 +137,6 @@ type UIData = {
   task?: Task;
   map?: MindMap;
   text?: string;
-  open: (dialog: Dialog) => void;
   search: string;
   direction?: "left" | "right";
   editing: string | null;
@@ -174,6 +173,10 @@ function InlineTitle({
     finished.current = true;
     if (!cancel && value.trim() && value.trim() !== title) {
       change((m) => {
+        if (!data.branch) {
+          m.title = value.trim();
+          return;
+        }
         const branch = m.branches.find((b) => b.id === data.branch!.id);
         const target = task && branch ? findTask(branch.tasks, task) : branch;
         if (target) target.title = value.trim();
@@ -185,8 +188,8 @@ function InlineTitle({
     <input
       ref={input}
       className="inline-node-title nodrag nopan nowheel"
-      aria-label={task ? "Task title" : "Branch title"}
-      maxLength={task ? 160 : 80}
+      aria-label={task ? "Task title" : data.branch ? "Branch title" : "Map title"}
+      maxLength={data.branch && !task ? 80 : 160}
       value={value}
       onChange={(event) => setValue(event.target.value)}
       onBlur={() => finish()}
@@ -307,9 +310,6 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
         <button
           className="task-title"
           title={task.title}
-          onClick={() =>
-            data.open({ type: "details", branch: b.id, task: task.id })
-          }
         >
           {task.title}
         </button>
@@ -362,8 +362,12 @@ function RootNode({ data }: NodeProps<MapNode>) {
         <Plus size={16} />
       </button>
       <Leaf size={42} className="root-leaf" strokeWidth={1.6} />
-      <div>
-        <h1>{m.title}</h1>
+      <div className="root-info">
+        {data.editing === "root" ? (
+          <InlineTitle data={data} title={m.title} />
+        ) : (
+          <h1 title={m.title}>{m.title}</h1>
+        )}
         <p>
           {percent(stats.done, stats.total)}% <span>·</span> {stats.done}/
           {stats.total}
@@ -434,6 +438,8 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
   const [sharing, setSharing] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  const editTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(editTimer.current), []);
   const finishEditing = useCallback(() => setEditing(null), []);
   const add = useCallback(
     (branchId?: string, taskId?: string) => {
@@ -603,7 +609,6 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
         selected: selected.has(n.id),
         data: {
           ...n.data,
-          open: setDialog,
           search,
           editing,
           add,
@@ -853,12 +858,29 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
                 edges={edges}
                 nodeTypes={nodeTypes}
                 onNodeClick={(event, node) => {
+                  clearTimeout(editTimer.current);
                   if (
+                    panning || event.shiftKey || event.ctrlKey || event.metaKey ||
                     (event.target as Element).closest(
-                      "button, input, textarea, .react-flow__handle",
+                      "button:not(.task-title), input, textarea, .react-flow__handle",
                     )
                   )
                     return;
+                  if (node.type === "note" || event.detail > 1) return;
+                  editTimer.current = setTimeout(() => {
+                    setEditing(node.data.task?.id ?? node.id);
+                  }, 350);
+                }}
+                onNodeDoubleClick={(event, node) => {
+                  clearTimeout(editTimer.current);
+                  if (panning || (event.target as Element).closest(
+                    "button:not(.task-title), textarea, .react-flow__handle",
+                  )) return;
+                  if (node.type === "note") return;
+                  if (document.activeElement instanceof HTMLInputElement) {
+                    document.activeElement.blur();
+                  }
+                  setEditing(null);
                   if (node.type === "root") setDialog({ type: "details" });
                   else if (node.type === "branch")
                     setDialog({ type: "details", branch: node.id });
@@ -869,6 +891,7 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
                       task: node.data.task!.id,
                     });
                 }}
+                onPaneClick={() => clearTimeout(editTimer.current)}
                 onNodesChange={onNodesChange}
                 onNodeDrag={(_, node, movedNodes) => {
                   const target =
@@ -1871,8 +1894,8 @@ function MapDialog({
               <MousePointer2 size={20} />
               <p>
                 Drag tasks independently. Drag a category to carry its tasks, or
-                the center to move the tree. Double-click a category to edit it.
-                Click a task name to add smaller steps. Two-finger scroll pans
+                the center to move the tree. Click a node to edit its title, or
+                double-click to open its details. Use + to add smaller steps. Two-finger scroll pans
                 in any direction; pinch to zoom. Drag empty canvas to pan, or
                 hold Space and drag over a node. Hold Shift and drag to select
                 multiple nodes.

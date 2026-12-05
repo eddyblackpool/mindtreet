@@ -343,7 +343,7 @@ a {
 
 .root-node {
   height: 118px;
-  width: 252px;
+  width: 320px;
   border: 1.7px solid #a77de8;
   border-radius: 49px;
   display: flex;
@@ -368,6 +368,14 @@ a {
   font-weight: 600;
   color: #2c263a;
   margin: 0 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.root-info {
+  width: 210px;
+  min-width: 0;
 }
 
 .root-node p {
@@ -409,7 +417,7 @@ a {
 
 .category {
   height: 80px;
-  width: 207px;
+  width: 300px;
   flex-shrink: 0;
   position: relative;
   border: 1px solid color-mix(in srgb, var(--branch-color) 42%, white);
@@ -431,6 +439,7 @@ a {
 .category-info {
   flex: 1;
   min-width: 0;
+  padding-right: 22px;
 }
 
 .category-info strong {
@@ -442,7 +451,6 @@ a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 112px;
 }
 
 .category-info>span {
@@ -539,6 +547,7 @@ a {
   overflow: hidden;
   text-overflow: ellipsis;
   flex: 1;
+  min-width: 0;
   text-align: left;
   padding: 0;
   color: #4b4457;
@@ -1981,7 +1990,7 @@ a {
 }
 
 .task-row {
-  width: 181px;
+  width: 300px;
 }
 
 .task-row.task-selected {
@@ -3101,6 +3110,12 @@ a {
 .category-info .inline-node-title {
   font-size: 17px;
   font-weight: 600;
+}
+
+.root-info .inline-node-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 
 .shared-project-shell {

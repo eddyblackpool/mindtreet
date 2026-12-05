@@ -25,7 +25,7 @@ const fixture = (): MindMap => ({
 });
 test("branch hit area is the visible category, not the surrounding task cluster", () => {
   const branch = createMapLayout(fixture()).nodes.find((n) => n.id === "work")!;
-  assert.equal(branch.width, 207);
+  assert.equal(branch.width, 300);
   assert.equal(branch.height, 80);
 });
 test("collapsing the root hides branches and tasks and expanding restores them", () => {
@@ -48,7 +48,7 @@ test("each visible task is an independent node parented to its category", () => 
     const node = nodes.find((n) => n.id === taskNodeId("work", task.id));
     assert.ok(node);
     assert.equal(node.parentId, "work");
-    assert.equal(node.width, 181);
+    assert.equal(node.width, 300);
     assert.equal(node.height, 35);
   }
 });
