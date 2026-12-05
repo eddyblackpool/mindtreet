@@ -20,6 +20,7 @@ export async function GET(request?: Request) {
       headers: {
         "Cache-Control": "private, no-store",
         "X-Mind-Tree-Storage": stored.mode,
+        "X-Mind-Tree-Revision": stored.revision,
         ETag: stored.revision,
       },
     });
@@ -54,10 +55,10 @@ export async function PUT(request: Request) {
     }
     if (!validMap(data))
       return Response.json({ error: "Invalid map format." }, { status: 400 });
-    const saved = await writeMapStorage(data, request.headers.get("if-match"), projectId);
+    const saved = await writeMapStorage(data, request.headers.get("X-Mind-Tree-Revision") ?? request.headers.get("if-match"), projectId);
     return Response.json(
       { saved: true, updatedAt: saved.updatedAt },
-      { headers: { ETag: saved.revision, "Cache-Control": "no-store" } },
+      { headers: { "X-Mind-Tree-Revision": saved.revision, ETag: saved.revision, "Cache-Control": "no-store" } },
     );
   } catch (error) {
     return Response.json(

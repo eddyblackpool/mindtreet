@@ -13,7 +13,7 @@ export async function loadMap(
   const header = response.headers.get("X-Mind-Tree-Storage");
   const mode: StorageMode =
     header === "shared" ? "shared" : header === "browser" ? "browser" : "file";
-  const revision = response.headers.get("etag") ?? undefined;
+  const revision = mapRevision(response);
   const seed: unknown = await response.json();
   if (!validMap(seed)) throw Error("The map file has an invalid format.");
   if (mode !== "browser") return { map: seed, mode, revision };
@@ -57,7 +57,7 @@ export async function saveMap(
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      ...(options.revision ? { "If-Match": options.revision } : {}),
+      ...(options.revision ? { "X-Mind-Tree-Revision": options.revision } : {}),
     },
     body: JSON.stringify(map),
     keepalive: options.keepalive,
@@ -75,5 +75,26 @@ export async function saveMap(
         : "Could not save your map.",
     );
   }
-  return { revision: response.headers.get("etag") ?? undefined };
+  return { revision: mapRevision(response) };
+}
+
+// HTTP caches can rewrite ETags. Keep the storage revision independent of them.
+function mapRevision(response: Response) {
+  return response.headers.get("X-Mind-Tree-Revision") ?? response.headers.get("etag") ?? undefined;
+}
+
+// Autosave and pagehide must share the same revision and never write concurrently.
+export function createMapSaver(initial: MindMap, revision: string | undefined, mode: StorageMode, options: Options = {}) {
+  let savedMap = initial;
+  let queue = Promise.resolve();
+  return (map: MindMap, keepalive = false) => {
+    const operation = queue.then(async () => {
+      if (map === savedMap) return;
+      const saved = await saveMap(map, mode, { ...options, revision, keepalive });
+      revision = saved.revision;
+      savedMap = map;
+    });
+    queue = operation.catch(() => {});
+    return operation;
+  };
 }

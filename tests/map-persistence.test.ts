@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadMap, saveMap, MAP_STORAGE_KEY } from "../lib/map-persistence";
+import { loadMap, saveMap, createMapSaver, MAP_STORAGE_KEY } from "../lib/map-persistence";
 import type { MindMap } from "../lib/model";
 const fixture = (): MindMap => ({
   title: "Avora 8",
@@ -112,7 +112,7 @@ test("shared mode uses the server copy, sends its revision, and rejects stale ov
     storage: memory,
     fetcher: async () =>
       Response.json(fixture(), {
-        headers: { "X-Mind-Tree-Storage": "shared", ETag: "revision-1" },
+        headers: { "X-Mind-Tree-Storage": "shared", ETag: 'W/"proxy-etag"', "X-Mind-Tree-Revision": "revision-1" },
       }),
   });
   assert.equal(loaded.mode, "shared");
@@ -121,10 +121,10 @@ test("shared mode uses the server copy, sends its revision, and rejects stale ov
   const saved = await saveMap(loaded.map, "shared", {
     revision: loaded.revision,
     fetcher: async (_url, options) => {
-      assert.equal(new Headers(options?.headers).get("If-Match"), "revision-1");
+      assert.equal(new Headers(options?.headers).get("X-Mind-Tree-Revision"), "revision-1");
       return Response.json(
         { saved: true },
-        { headers: { ETag: "revision-2" } },
+        { headers: { ETag: 'W/"another-proxy-etag"', "X-Mind-Tree-Revision": "revision-2" } },
       );
     },
   });
@@ -138,4 +138,33 @@ test("shared mode uses the server copy, sends its revision, and rejects stale ov
       }),
     /newer version/,
   );
+});
+
+test("autosave and pagehide serialize section task edits without conflicting or saving twice", async () => {
+  const initial = fixture();
+  initial.branches.push({ id: "section", title: "Section", color: "#ff0000", icon: "leaf", side: "right", position: { x: 0, y: 0 }, tasks: [], collapsed: false, archived: false });
+  const first = structuredClone(initial);
+  first.branches[0].tasks.push({ id: "task-1", title: "First task", done: false });
+  const second = structuredClone(first);
+  second.branches[0].tasks.push({ id: "task-2", title: "Second task", done: false });
+  let revision = 0;
+  let persisted = initial;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const saver = createMapSaver(initial, "0", "shared", {
+    fetcher: async (_url, options) => {
+      const expected = new Headers(options?.headers).get("X-Mind-Tree-Revision");
+      if (revision === 0) await gate;
+      if (expected !== String(revision)) return Response.json({}, { status: 409 });
+      persisted = JSON.parse(options?.body as string);
+      return Response.json({ saved: true }, { headers: { "X-Mind-Tree-Revision": String(++revision) } });
+    },
+  });
+  const pending = saver(first);
+  const flush = saver(first, true);
+  const next = saver(second, true);
+  release();
+  await Promise.all([pending, flush, next]);
+  assert.equal(revision, 2);
+  assert.deepEqual(persisted, second);
 });

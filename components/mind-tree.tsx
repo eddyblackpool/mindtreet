@@ -103,7 +103,7 @@ import {
   routeMapEdges,
   settleNodeDrop,
 } from "@/lib/map-layout";
-import { loadMap, saveMap, type StorageMode } from "@/lib/map-persistence";
+import { loadMap, createMapSaver, type StorageMode } from "@/lib/map-persistence";
 import "@xyflow/react/dist/style.css";
 const icons: Record<string, LucideIcon> = {
   laptop: Laptop,
@@ -497,25 +497,21 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const initial = useRef(true);
   const projectId = useRef("default");
-  const revisionRef = useRef<string | undefined>(undefined);
-  const saveQueue = useRef(Promise.resolve());
+  const saver = useRef<ReturnType<typeof createMapSaver> | null>(null);
   const latestMap = useRef(map);
   latestMap.current = map;
   const flow = useReactFlow<MapNode>();
-  const savePending = useRef(false);
-  savePending.current = status !== "saved";
   useEffect(() => {
     const flush = () => {
-      if (latestMap.current && savePending.current)
-        void saveMap(latestMap.current, storageMode, {
-          projectId: projectId.current,
-          keepalive: true,
-          revision: revisionRef.current,
+      const current = latestMap.current;
+      if (current && saver.current)
+        void saver.current(current, true).then(() => {
+          if (latestMap.current === current) setStatus("saved");
         }).catch(() => setStatus("error"));
     };
     window.addEventListener("pagehide", flush);
     return () => window.removeEventListener("pagehide", flush);
-  }, [storageMode]);
+  }, []);
   const notify = (s: string) => {
     setToast(s);
     setTimeout(() => setToast(""), 3200);
@@ -544,39 +540,29 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
     }
     loadMap({ projectId: projectId.current })
       .then(({ map, mode, revision }) => {
-        revisionRef.current = revision;
+        saver.current = createMapSaver(map, revision, mode, { projectId: projectId.current });
+        initial.current = true;
         setStorageMode(mode);
         setInitial(map);
       })
       .catch((e) => setLoadError(e.message));
   }, [setInitial]);
   useEffect(() => {
-    if (!map) return;
+    if (!map || !saver.current) return;
     if (initial.current) {
       initial.current = false;
       return;
     }
     setStatus("saving");
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      saveQueue.current = saveQueue.current
-        .catch(() => {})
-        .then(async () => {
-          try {
-            const saved = await saveMap(map, storageMode, {
-              projectId: projectId.current,
-              signal: controller.signal,
-              revision: revisionRef.current,
-            });
-            revisionRef.current = saved.revision;
-            if (latestMap.current === map) setStatus("saved");
-          } catch (e) {
-            if ((e as Error).name !== "AbortError") {
-              setStatus("error");
-              notify((e as Error).message);
-            }
-          }
-        });
+    const timer = setTimeout(async () => {
+      if (latestMap.current !== map || !saver.current) return;
+      try {
+        await saver.current(map);
+        if (latestMap.current === map) setStatus("saved");
+      } catch (e) {
+        setStatus("error");
+        notify((e as Error).message);
+      }
     }, 450);
     return () => clearTimeout(timer);
   }, [map, storageMode]);
