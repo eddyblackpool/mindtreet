@@ -4184,6 +4184,17 @@ a {
   margin-left: 0;
 }
 
+.editable-task-list .issue-add-child {
+  flex-shrink: 0;
+  margin-left: 0;
+  color: var(--muted);
+}
+
+.editable-task-list .issue-add-child:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
 .editable-task-list .issue-delete:hover,
 .editable-task-list .issue-delete:focus-visible {
   color: #c0392b;

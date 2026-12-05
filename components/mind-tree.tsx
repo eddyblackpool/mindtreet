@@ -94,6 +94,8 @@ import {
   uid,
   validMap,
   attachedBranches,
+  appendTask,
+  taskAddError,
   setBranchDetached,
 } from "@/lib/model";
 import {
@@ -125,7 +127,7 @@ const colors = [
 type Dialog =
   | { type: "details"; branch?: string; task?: string }
   | { type: "branch"; id?: string }
-  | { type: "task"; branch: string; task?: string }
+  | { type: "task"; branch: string; task?: string; parent?: string }
   | { type: "settings" }
   | { type: "help" }
   | { type: "notifications" }
@@ -257,6 +259,7 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
   const nested = !!task.children?.length,
     stats = countTasks([task]);
   const done = stats.done === stats.total;
+  const addError = taskAddError(b, task.id);
   const match =
     data.search && task.title.toLowerCase().includes(data.search.toLowerCase());
   return (
@@ -313,8 +316,9 @@ function TaskNode({ data, selected }: NodeProps<MapNode>) {
       )}
       <button
         className={`node-plus nodrag nopan ${data.direction ?? b.side}`}
-        title="Add step"
-        aria-label={`Add step to ${task.title}`}
+        title={addError || "Add subtask"}
+        aria-label={`Add subtask to ${task.title}`}
+        disabled={!!addError}
         onClick={() => data.add(b.id, task.id)}
       >
         <Plus size={16} />
@@ -440,13 +444,7 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
           const branch = m.branches.find((b) => b.id === branchId);
           if (!branch) return;
           const task: Task = { id, title: "New task", done: false, createdAt: new Date().toISOString() };
-          const parent = taskId ? findTask(branch.tasks, taskId) : undefined;
-          if (taskId && !parent) return;
-          if (parent) {
-            (parent.children ??= []).push(task);
-            parent.collapsed = false;
-          } else branch.tasks.push(task);
-          branch.collapsed = false;
+          appendTask(m, branchId, task, taskId);
         } else {
           const siblings = attachedBranches(m).filter(
             (b) => b.side === "right",
@@ -1106,7 +1104,7 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
             map={map}
             search={search}
             open={(branch, task) => setDialog({ type: "details", branch, task })}
-            addTask={(branch) => setDialog({ type: "task", branch })}
+            addTask={(branch, parent) => setDialog({ type: "task", branch, parent })}
             addBranch={() => setDialog({ type: "branch" })}
           />
         ) : (
@@ -1301,6 +1299,10 @@ function MindTreeApp({ initialView }: { initialView: ProjectView }) {
             <NodeDetails
               key={`${dialog.branch ?? "root"}:${dialog.task ?? ""}`}
               node={node}
+              subtaskLimit={branch && dialog.task ? taskAddError(branch, dialog.task) : undefined}
+              addSubtask={branch && dialog.task ? (title) => {
+                change((m) => { appendTask(m, branch.id, { id: uid(), title, done: false, createdAt: new Date().toISOString() }, dialog.task); });
+              } : undefined}
               close={() => setDialog(null)}
               save={(content) => {
                 change((m) => {
@@ -1355,6 +1357,8 @@ function MapDialog({
     dialog.type === "task"
       ? findTask(branch?.tasks ?? [], dialog.task)
       : undefined;
+  const parentId = dialog.type === "task" ? dialog.parent : undefined;
+  const parent = parentId ? findTask(branch?.tasks ?? [], parentId) : undefined;
   const [title, setTitle] = useState(
     task?.title || (dialog.type === "branch" ? branch?.title : "") || "",
   );
@@ -1447,6 +1451,12 @@ function MapDialog({
         setError("Use up to 20 tags, with at most 40 characters each.");
         return;
       }
+      const destination = map.branches.find((b) => b.id === branchId);
+      const addError = !task && destination ? taskAddError(destination, parentId) : undefined;
+      if (!destination || addError) {
+        setError(addError || "Choose a valid section.");
+        return;
+      }
       change((m) => {
         const b = m.branches.find((b) => b.id === branchId)!;
         if (task) {
@@ -1455,8 +1465,7 @@ function MapDialog({
           target.tags = parsedTags;
           if (status !== taskStatus(target)) setTaskStatus(target, status);
         } else {
-          b.tasks.push({ id: uid(), createdAt: new Date().toISOString(), title: title.trim(), tags: parsedTags, done: status === "done", status: status === "done" ? "todo" : status });
-          b.collapsed = false;
+          appendTask(m, branchId, { id: uid(), createdAt: new Date().toISOString(), title: title.trim(), tags: parsedTags, done: status === "done", status: status === "done" ? "todo" : status }, parentId);
         }
       });
       close();
@@ -1621,10 +1630,10 @@ function MapDialog({
               <Check size={27} />
             </div>
             <h2 id="dialog-title">
-              {task ? "One step closer." : "Make a little progress."}
+              {parentId ? "Add subtask" : task ? "One step closer." : "Make a little progress."}
             </h2>
             <p className="modal-description">
-              Big things start with a small, doable task.
+              {parentId ? `Create a subtask under ${parent?.title ?? "this task"}.` : "Big things start with a small, doable task."}
             </p>
             <form onSubmit={submit}>
               <label>
@@ -1651,7 +1660,7 @@ function MapDialog({
                 <input value={tags} onChange={(event) => setTags(event.target.value)} placeholder="e.g. Work, Urgent" aria-describedby="task-tags-help" />
                 <small id="task-tags-help">Separate tags with commas. Up to 20 tags, 40 characters each.</small>
               </label>
-              {!task && (
+              {!task && !parentId && (
                 <label>
                   Branch
                   <select
@@ -1746,7 +1755,7 @@ function MapDialog({
                   </button>
                 )}
                 <button className="primary-button" type="submit">
-                  {task ? "Save changes" : "Add task"}
+                  {task ? "Save changes" : parentId ? "Add subtask" : "Add task"}
                   <Check size={17} />
                 </button>
               </div>

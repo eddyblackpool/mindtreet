@@ -4,7 +4,7 @@ import { AddedTime } from "@/components/added-time";
 
 import { useState, type CSSProperties, type DragEvent } from "react";
 import { Check, ChevronRight, GripVertical, List, Plus, Trash2 } from "lucide-react";
-import { taskStatus, taskStatuses, setTaskStatus, type TaskStatus, countTasks, findTask, percent, removeTask, type Branch, type MindMap, type Task } from "@/lib/model";
+import { taskStatus, taskStatuses, setTaskStatus, type TaskStatus, countTasks, findTask, percent, removeTask, taskAddError, type Branch, type MindMap, type Task } from "@/lib/model";
 import { adjacentListItem, moveListItem, type ListItem, type ListPlacement } from "@/lib/list-order";
 import { useMap } from "@/lib/store";
 
@@ -12,7 +12,7 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
   map: MindMap;
   search: string;
   open: (branch: string, task?: string) => void;
-  addTask: (branch: string) => void;
+  addTask: (branch: string, parent?: string) => void;
   addBranch: () => void;
 }) {
   const change = useMap((state) => state.change);
@@ -113,6 +113,7 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
       const nested = !!task.children?.length;
       const progress = countTasks([task]);
       const done = progress.total > 0 && progress.done === progress.total;
+      const addError = taskAddError(branch, task.id);
       return <li key={task.id}>
         <div className={`issue-row ${done ? "issue-done" : ""}${dropClass({ branch: branch.id, task: task.id })}`} style={{ "--issue-depth": depth } as CSSProperties} {...dropHandlers({ branch: branch.id, task: task.id })}>
           {controls({ branch: branch.id, task: task.id }, task.title)}
@@ -132,6 +133,7 @@ export function TaskList({ map, search, open, addTask, addBranch }: {
               if (target) setTaskStatus(target, status);
             });
           }}>{Object.entries(taskStatuses).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select>
+          <button type="button" className="icon-button issue-add-child" disabled={!!addError} title={addError || "Add subtask"} aria-label={`Add subtask to ${task.title}`} onClick={() => addTask(branch.id, task.id)}><Plus size={15} /></button>
           {deleteButton({ branch: branch.id, task: task.id }, task.title)}
         </div>
         {nested && (query || !task.collapsed) && <ul>{rows(task.children!, branch, depth + 1, showAll || task.title.toLowerCase().includes(query))}</ul>}

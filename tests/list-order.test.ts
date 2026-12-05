@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { adjacentListItem, moveListItem } from "../lib/list-order";
-import { findTask, validMap, type MindMap } from "../lib/model";
+import { appendTask, taskAddError, findTask, validMap, type MindMap } from "../lib/model";
 import { createAlignedMapLayout, taskNodeId } from "../lib/map-layout";
 import { useMap } from "../lib/store";
 
@@ -14,6 +14,32 @@ function fixture(): MindMap {
     })),
   };
 }
+
+test("adding subtasks targets the correct parent, reveals ancestors and preserves nesting on reload", () => {
+  const map = fixture();
+  const branch = map.branches[0];
+  branch.collapsed = true;
+  branch.tasks[0].collapsed = true;
+  branch.tasks[0].children![0].collapsed = true;
+  map.rootCollapsed = true;
+  const task = { id: "new-child", title: "New subtask", done: false, tags: ["Work"] };
+  assert.ok(appendTask(map, "a", task, "a-child"));
+  assert.equal(branch.collapsed, false);
+  assert.equal(branch.tasks[0].collapsed, false);
+  assert.equal(branch.tasks[0].children![0].collapsed, false);
+  assert.equal(map.rootCollapsed, false);
+  assert.deepEqual(findTask(branch.tasks, "a-child")?.children, [task]);
+  assert.ok(appendTask(map, "a", { id: "deeper", title: "Another subtask", done: false }, task.id));
+  assert.ok(validMap(map));
+  const reloaded = JSON.parse(JSON.stringify(map)) as MindMap;
+  const layout = createAlignedMapLayout(reloaded);
+  assert.equal(layout.nodes.find((node) => node.id === taskNodeId("a", task.id))?.parentId, taskNodeId("a", "a-child"));
+  const before = structuredClone(map);
+  assert.match(taskAddError(branch, "deeper")!, /four levels/);
+  assert.equal(appendTask(map, "a", { id: "too-deep", title: "Too deep", done: false }, "deeper"), false);
+  assert.equal(appendTask(map, "b", task, "a-child"), false);
+  assert.deepEqual(map, before);
+});
 
 test("sections reorder with all tasks intact and map follows the new order", () => {
   const map = fixture();

@@ -3,15 +3,17 @@
 import { AddedTime } from "@/components/added-time";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Download, Paperclip, Pencil, Trash2, X } from "lucide-react";
+import { Check, Download, Paperclip, Pencil, Plus, Trash2, X } from "lucide-react";
 import { CompletedChildren } from "@/components/completed-children";
 import type { Task, NodeAttachment, NodeContent } from "@/lib/model";
 
 const previewTypes = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "image/avif"]);
-export function NodeDetails({ node, close, save }: {
+export function NodeDetails({ node, close, save, addSubtask, subtaskLimit }: {
   node: NodeContent & { title: string; children?: Task[] };
   close: () => void;
   save: (content: NodeContent & { title: string }) => void;
+  addSubtask?: (title: string) => void;
+  subtaskLimit?: string;
 }) {
   const [title, setTitle] = useState(node.title);
   const [editingTitle, setEditingTitle] = useState(false);
@@ -21,9 +23,15 @@ export function NodeDetails({ node, close, save }: {
   const [attachments, setAttachments] = useState<NodeAttachment[]>(node.attachments ?? []);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const [childTitle, setChildTitle] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const modal = useRef<HTMLElement>(null);
   const busy = useRef(false);
+  function submitChild() {
+    if (!childTitle.trim() || subtaskLimit || !addSubtask) return;
+    addSubtask(childTitle.trim());
+    setChildTitle("");
+  }
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     const trap = (event: KeyboardEvent) => {
@@ -155,6 +163,16 @@ export function NodeDetails({ node, close, save }: {
               void attach(Array.from(event.target.files ?? [])); event.target.value = "";
             }} />
           </div>
+          {addSubtask && <div className="subtask-section">
+            <label htmlFor="child-task-title">Subtasks</label>
+            <div className="subtask-add">
+              <input id="child-task-title" maxLength={160} placeholder="Name a subtask" value={childTitle} disabled={!!subtaskLimit} onChange={(event) => setChildTitle(event.target.value)} onKeyDown={(event) => {
+                if (event.key === "Enter") { event.preventDefault(); submitChild(); }
+              }} />
+              <button type="button" className="icon-button" title={subtaskLimit || "Add subtask"} aria-label="Add subtask" disabled={!!subtaskLimit || !childTitle.trim()} onClick={submitChild}><Plus size={20} /></button>
+            </div>
+            {subtaskLimit && <small>{subtaskLimit}</small>}
+          </div>}
           {error && <p role="alert" className="form-error">{error}</p>}
           <div className="modal-actions">
             <button type="submit" className="primary-button" disabled={uploading}>Save changes<Check size={17} /></button>

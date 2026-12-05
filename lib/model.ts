@@ -146,6 +146,35 @@ export function findTask(tasks: Task[], id: string | undefined): Task | undefine
     if (child) return child;
   }
 }
+function taskPath(tasks: Task[], id: string): Task[] | undefined {
+  for (const task of tasks) {
+    if (task.id === id) return [task];
+    const path = taskPath(task.children ?? [], id);
+    if (path) return [task, ...path];
+  }
+}
+
+export function taskAddError(branch: Branch, parentId?: string): string | undefined {
+  const path = parentId ? taskPath(branch.tasks, parentId) : [];
+  if (!path) return "Parent task not found.";
+  if (path.length >= 4) return "Tasks can be nested up to four levels.";
+  const siblings = path.length ? path[path.length - 1].children ?? [] : branch.tasks;
+  if (siblings.length >= 100) return "This task group already has 100 tasks.";
+}
+
+/** Add a task to a section or parent and reveal it in both views. */
+export function appendTask(map: MindMap, branchId: string, task: Task, parentId?: string): boolean {
+  const branch = map.branches.find((item) => item.id === branchId);
+  if (!branch || taskAddError(branch, parentId)) return false;
+  const path = parentId ? taskPath(branch.tasks, parentId)! : [];
+  const parent = path[path.length - 1];
+  if (parent) (parent.children ??= []).push(task);
+  else branch.tasks.push(task);
+  for (const ancestor of path) ancestor.collapsed = false;
+  branch.collapsed = false;
+  map.rootCollapsed = false;
+  return true;
+}
 export function removeTask(tasks: Task[], id: string): Task[] {
   return tasks.filter((task) => task.id !== id).map((task) => ({
     ...task,
